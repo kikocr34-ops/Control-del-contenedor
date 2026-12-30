@@ -3,32 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a1a1a">
+    <meta name="theme-color" content="#141414">
     <title>Control Fabricación Contenedor</title>
     <style>
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #1a1a1a; color: #f5f5f5; margin: 0; padding: 18px; }
-        h1 { margin: 0 0 12px; font-size: 1.4rem; letter-spacing: 0.02em; }
-        .summary-box { background: #242424; border: 1px solid #3a3a3a; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+        body { background: #141414; color: #f5f5f5; margin: 0; padding: 16px; padding-bottom: 40px; }
+        h1 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: 0.02em; }
+
+        .summary-box { background: #202020; border: 1px solid #333; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
         .summary-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-        .pct { font-size: 1.5rem; font-weight: 700; color: #ffaa00; }
-        .sub { color: #bdbdbd; font-size: 0.9rem; }
-        .progress-container { background: #383838; height: 18px; border-radius: 9px; overflow: hidden; }
+        .pct { font-size: 1.6rem; font-weight: 700; color: #ffaa00; }
+        .sub { color: #b5b5b5; font-size: 0.9rem; }
+        .progress-container { background: #333; height: 14px; border-radius: 7px; overflow: hidden; }
         .progress-bar { background: #ffaa00; height: 100%; width: 0%; transition: width 0.25s ease; }
-        .next-banner { background: #2c2414; border-left: 4px solid #ffaa00; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
-        .next-label { font-size: 0.78rem; text-transform: uppercase; color: #ffaa00; font-weight: 700; }
-        .next-title { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
-        .phase-card { background: #2a2a2a; border: 1px solid #383838; padding: 14px; border-radius: 8px; margin-bottom: 10px; }
+
+        .next-banner { background: #292112; border-left: 4px solid #ffaa00; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+        .next-label { font-size: 0.75rem; text-transform: uppercase; color: #ffaa00; font-weight: 700; letter-spacing: 0.04em; }
+        .next-title { font-size: 1rem; font-weight: 600; margin-top: 3px; }
+
+        .phase-card { background: #202020; border: 1px solid #333; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
         .phase-card.active { border-color: #ffaa00; }
-        .phase-card.done { opacity: 0.78; }
-        .phase-card.locked { opacity: 0.45; }
-        .phase-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .checkbox-label { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
-        input[type="checkbox"] { transform: scale(1.45); accent-color: #ffaa00; }
-        .badge { font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; background: #3a3a3a; white-space: nowrap; }
+        .phase-card.done { border-color: #2f6f41; }
+        .phase-card.locked { opacity: 0.5; }
+
+        .phase-header { padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+        .phase-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .phase-name { font-weight: 600; font-size: 1rem; }
+        .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: #333; white-space: nowrap; }
         .badge.done { background: #1f4d2b; color: #9ef0b2; }
         .badge.active { background: #593d07; color: #ffd166; }
-        .reset-btn { margin-top: 14px; width: 100%; padding: 12px; border: 1px solid #555; border-radius: 8px; background: transparent; color: #ddd; font-size: 0.95rem; cursor: pointer; }
+
+        .phase-mini-bar-wrap { display: flex; align-items: center; gap: 10px; }
+        .phase-mini-bar-bg { flex: 1; background: #333; height: 8px; border-radius: 4px; overflow: hidden; }
+        .phase-mini-bar-fill { background: #ffaa00; height: 100%; width: 0%; transition: width 0.2s ease; }
+        .phase-card.done .phase-mini-bar-fill { background: #38a169; }
+        .phase-pct-label { font-size: 0.85rem; font-weight: 600; color: #ddd; min-width: 40px; text-align: right; }
+
+        .tasks-list { border-top: 1px solid #303030; padding: 8px 14px 12px; background: #1a1a1a; display: none; }
+        .tasks-list.open { display: block; }
+        .task-item { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid #282828; cursor: pointer; }
+        .task-item:last-child { border-bottom: none; }
+        .task-item input[type="checkbox"] { transform: scale(1.35); accent-color: #ffaa00; flex-shrink: 0; }
+        .task-item span { font-size: 0.95rem; line-height: 1.3; }
+        .task-item.checked span { color: #8c8c8c; text-decoration: line-through; }
+
+        .reset-btn { margin-top: 16px; width: 100%; padding: 12px; border: 1px solid #4a4a4a; border-radius: 8px; background: transparent; color: #ccc; font-size: 0.95rem; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -37,16 +56,16 @@
     <div class="summary-box">
         <div class="summary-top">
             <span class="pct" id="pct-text">0%</span>
-            <span class="sub" id="counts-text">0 de 9 fases</span>
+            <span class="sub" id="counts-text">0 de 9 fases completadas</span>
         </div>
         <div class="progress-container">
             <div id="global-progress" class="progress-bar"></div>
         </div>
     </div>
 
-    <div class="next-banner" id="next-banner">
-        <div class="next-label">Siguiente paso pendiente</div>
-        <div class="next-title" id="next-phase-text">Cargando...</div>
+    <div class="next-banner">
+        <div class="next-label">Siguiente tarea pendiente</div>
+        <div class="next-title" id="next-task-text">Cargando...</div>
     </div>
 
     <div id="phases-container"></div>
@@ -54,97 +73,207 @@
     <button class="reset-btn" onclick="resetProgress()">Reiniciar control (nuevo contenedor)</button>
 
     <script>
-        const STORAGE_KEY = 'dr_contenedor_fases_v1';
+        const STORAGE_KEY = 'dr_contenedor_subtareas_v2';
+
         const defaultPhases = [
-            { id: 1, name: "1. Estructura", weight: 0.15, completed: false },
-            { id: 2, name: "2. Forrado Interior", weight: 0.20, completed: false },
-            { id: 3, name: "3. Electricidad", weight: 0.15, completed: false },
-            { id: 4, name: "4. Suelo", weight: 0.10, completed: false },
-            { id: 5, name: "5. Pintura", weight: 0.15, completed: false },
-            { id: 6, name: "6. Equipamiento y Mobiliario", weight: 0.15, completed: false },
-            { id: 7, name: "7. Vinilos", weight: 0.05, completed: false },
-            { id: 8, name: "8. Limpieza", weight: 0.03, completed: false },
-            { id: 9, name: "9. Pruebas", weight: 0.02, completed: false }
+            {
+                id: 1, name: "1. Estructura", weight: 0.15,
+                tasks: [
+                    { id: "1.1", name: "Apertura de registro 1", done: false },
+                    { id: "1.2", name: "Apertura de registro 2", done: false },
+                    { id: "1.3", name: "Apertura de registro 3", done: false },
+                    { id: "1.4", name: "Refuerzos y soldadura de registros", done: false },
+                    { id: "1.5", name: "Refuerzos estructurales generales", done: false }
+                ]
+            },
+            {
+                id: 2, name: "2. Forrado Interior", weight: 0.20,
+                tasks: [
+                    { id: "2.1", name: "Aislamiento y panelado interior", done: false },
+                    { id: "2.2", name: "Sellado estanco de juntas", done: false }
+                ]
+            },
+            {
+                id: 3, name: "3. Electricidad", weight: 0.15,
+                tasks: [
+                    { id: "3.1", name: "Instalaciones eléctricas normativas", done: false },
+                    { id: "3.2", name: "Cuadro, protecciones e iluminación", done: false }
+                ]
+            },
+            {
+                id: 4, name: "4. Suelo", weight: 0.10,
+                tasks: [
+                    { id: "4.1", name: "Acondicionamiento y pavimento", done: false }
+                ]
+            },
+            {
+                id: 5, name: "5. Pintura", weight: 0.15,
+                tasks: [
+                    { id: "5.1", name: "Preparación de superficies", done: false },
+                    { id: "5.2", name: "Tratamiento con clorocaucho", done: false }
+                ]
+            },
+            {
+                id: 6, name: "6. Equipamiento y Mobiliario", weight: 0.15,
+                tasks: [
+                    { id: "6.1", name: "Montaje de mobiliario con sistemas de seguridad", done: false }
+                ]
+            },
+            {
+                id: 7, name: "7. Vinilos", weight: 0.05,
+                tasks: [
+                    { id: "7.1", name: "Rotulación y vinilos", done: false }
+                ]
+            },
+            {
+                id: 8, name: "8. Limpieza", weight: 0.03,
+                tasks: [
+                    { id: "8.1", name: "Limpieza general de entrega", done: false }
+                ]
+            },
+            {
+                id: 9, name: "9. Pruebas", weight: 0.02,
+                tasks: [
+                    { id: "9.1", name: "Verificación y pruebas finales", done: false }
+                ]
+            }
         ];
 
-        function loadPhases() {
+        function loadState() {
             try {
                 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (!Array.isArray(saved) || saved.length !== defaultPhases.length) return defaultPhases.map(p => ({ ...p }));
+                if (!saved) return defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t })) }));
                 return defaultPhases.map(p => {
-                    const match = saved.find(s => s.id === p.id);
-                    return { ...p, completed: Boolean(match && match.completed) };
+                    const sp = saved.find(x => x.id === p.id);
+                    return {
+                        ...p,
+                        tasks: p.tasks.map(t => {
+                            const st = sp?.tasks?.find(x => x.id === t.id);
+                            return { ...t, done: Boolean(st?.done) };
+                        })
+                    };
                 });
             } catch {
-                return defaultPhases.map(p => ({ ...p }));
+                return defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t })) }));
             }
         }
 
-        let phases = loadPhases();
+        let phases = loadState();
+        let openPhaseId = null;
 
-        function savePhases() {
+        function saveState() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(phases));
+        }
+
+        function isPhaseComplete(phase) {
+            return phase.tasks.length > 0 && phase.tasks.every(t => t.done);
+        }
+
+        function getPhaseProgress(phase) {
+            if (!phase.tasks.length) return 0;
+            const doneCount = phase.tasks.filter(t => t.done).length;
+            return doneCount / phase.tasks.length;
         }
 
         function render() {
             const container = document.getElementById('phases-container');
             container.innerHTML = '';
 
-            let totalWeight = 0;
-            let completedCount = 0;
-            let nextPhase = null;
+            let globalProgress = 0;
+            let completedPhases = 0;
+            let nextTaskLabel = null;
 
-            phases.forEach((phase, index) => {
-                const isLocked = index > 0 && !phases[index - 1].completed;
-                if (phase.completed) {
-                    totalWeight += phase.weight;
-                    completedCount++;
-                } else if (!isLocked && !nextPhase) {
-                    nextPhase = phase;
+            const firstIncompleteIdx = phases.findIndex(p => !isPhaseComplete(p));
+            if (openPhaseId === null && firstIncompleteIdx !== -1) {
+                openPhaseId = phases[firstIncompleteIdx].id;
+            }
+
+            phases.forEach((phase, idx) => {
+                const isLocked = idx > 0 && !isPhaseComplete(phases[idx - 1]);
+                const complete = isPhaseComplete(phase);
+                const frac = getPhaseProgress(phase);
+                const phasePct = Math.round(frac * 100);
+
+                globalProgress += frac * phase.weight;
+                if (complete) completedPhases++;
+
+                if (!isLocked && !complete && !nextTaskLabel) {
+                    const nextTask = phase.tasks.find(t => !t.done);
+                    if (nextTask) nextTaskLabel = `${phase.name} → ${nextTask.name}`;
                 }
 
-                const stateClass = phase.completed ? 'done' : (isLocked ? 'locked' : 'active');
-                const badgeText = phase.completed ? 'Completado' : (isLocked ? 'Bloqueado' : 'Siguiente');
+                const stateClass = complete ? 'done' : (isLocked ? 'locked' : 'active');
+                const badgeText = complete ? 'Completada' : (isLocked ? 'Bloqueada' : 'En curso');
+                const isOpen = openPhaseId === phase.id;
 
                 const card = document.createElement('div');
                 card.className = `phase-card ${stateClass}`;
+
+                const tasksHtml = phase.tasks.map(t => `
+                    <label class="task-item ${t.done ? 'checked' : ''}">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} ${isLocked ? 'disabled' : ''}
+                               onchange="toggleTask(${phase.id}, '${t.id}', this.checked)">
+                        <span>${t.name}</span>
+                    </label>
+                `).join('');
+
                 card.innerHTML = `
-                    <div class="phase-header">
-                        <label class="checkbox-label">
-                            <input type="checkbox" ${phase.completed ? 'checked' : ''} ${isLocked ? 'disabled' : ''}
-                                   onchange="togglePhase(${phase.id}, this.checked)">
-                            <span>${phase.name} (${Math.round(phase.weight * 100)}%)</span>
-                        </label>
-                        <span class="badge ${stateClass}">${badgeText}</span>
+                    <div class="phase-header" onclick="toggleOpen(${phase.id})">
+                        <div class="phase-title-row">
+                            <span class="phase-name">${phase.name} (${Math.round(phase.weight * 100)}%)</span>
+                            <span class="badge ${stateClass}">${badgeText}</span>
+                        </div>
+                        <div class="phase-mini-bar-wrap">
+                            <div class="phase-mini-bar-bg">
+                                <div class="phase-mini-bar-fill" style="width:${phasePct}%"></div>
+                            </div>
+                            <span class="phase-pct-label">${phasePct}%</span>
+                        </div>
+                    </div>
+                    <div class="tasks-list ${isOpen ? 'open' : ''}">
+                        ${tasksHtml}
                     </div>
                 `;
                 container.appendChild(card);
             });
 
-            const pct = Math.round(totalWeight * 100);
-            document.getElementById('global-progress').style.width = pct + '%';
-            document.getElementById('pct-text').textContent = pct + '%';
-            document.getElementById('counts-text').textContent = `${completedCount} de ${phases.length} fases`;
-            document.getElementById('next-phase-text').textContent = nextPhase
-                ? `${nextPhase.name} (${Math.round(nextPhase.weight * 100)}%)`
-                : 'Todas las fases completadas';
+            const globalPct = Math.round(globalProgress * 100);
+            document.getElementById('global-progress').style.width = globalPct + '%';
+            document.getElementById('pct-text').textContent = globalPct + '%';
+            document.getElementById('counts-text').textContent = `${completedPhases} de ${phases.length} fases completadas`;
+            document.getElementById('next-task-text').textContent = nextTaskLabel || 'Todas las fases completadas';
         }
 
-        function togglePhase(id, isChecked) {
-            const idx = phases.findIndex(p => p.id === id);
-            if (idx === -1) return;
-            phases[idx].completed = isChecked;
-            if (!isChecked) {
-                for (let i = idx + 1; i < phases.length; i++) phases[i].completed = false;
+        function toggleOpen(phaseId) {
+            openPhaseId = openPhaseId === phaseId ? null : phaseId;
+            render();
+        }
+
+        function toggleTask(phaseId, taskId, isChecked) {
+            const pIdx = phases.findIndex(p => p.id === phaseId);
+            if (pIdx === -1) return;
+            const task = phases[pIdx].tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            task.done = isChecked;
+
+            if (!isPhaseComplete(phases[pIdx])) {
+                for (let i = pIdx + 1; i < phases.length; i++) {
+                    phases[i].tasks.forEach(t => { t.done = false; });
+                }
+            } else if (pIdx + 1 < phases.length) {
+                openPhaseId = phases[pIdx + 1].id;
             }
-            savePhases();
+
+            saveState();
             render();
         }
 
         function resetProgress() {
-            if (!confirm('¿Borrar el progreso actual y empezar de cero?')) return;
-            phases = defaultPhases.map(p => ({ ...p }));
-            savePhases();
+            if (!confirm('¿Borrar todo el progreso y empezar un nuevo contenedor?')) return;
+            phases = defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t, done: false })) }));
+            openPhaseId = phases[0].id;
+            saveState();
             render();
         }
 
