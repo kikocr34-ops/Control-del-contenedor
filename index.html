@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Fabricación Contenedor</title>
+    <style>
+        * { box-sizing: border-box; font-family: sans-serif; }
+        body { background: #1a1a1a; color: #fff; margin: 0; padding: 20px; }
+        .progress-container { background: #333; height: 20px; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .progress-bar { background: #ffaa00; height: 100%; width: 0%; transition: width 0.3s; }
+        .phase-card { background: #2a2a2a; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .phase-header { display: flex; justify-content: space-between; align-items: center; }
+        .checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        input[type="checkbox"] { transform: scale(1.5); }
+    </style>
+</head>
+<body>
+
+    <h1>Control de Fabricación</h1>
+    <div class="progress-container">
+        <div id="global-progress" class="progress-bar"></div>
+    </div>
+    <div id="phases-container"></div>
+
+    <script>
+        const phases = [
+            { id: 1, name: "1. Estructura", weight: 0.15, completed: false },
+            { id: 2, name: "2. Forrado Interior", weight: 0.20, completed: false },
+            { id: 3, name: "3. Electricidad", weight: 0.15, completed: false },
+            { id: 4, name: "4. Suelo", weight: 0.10, completed: false },
+            { id: 5, name: "5. Pintura", weight: 0.15, completed: false },
+            { id: 6, name: "6. Equipamiento y Mobiliario", weight: 0.15, completed: false },
+            { id: 7, name: "7. Vinilos", weight: 0.05, completed: false },
+            { id: 8, name: "8. Limpieza", weight: 0.03, completed: false },
+            { id: 9, name: "9. Pruebas", weight: 0.02, completed: false }
+        ];
+
+        function render() {
+            const container = document.getElementById('phases-container');
+            container.innerHTML = '';
+            let totalProgress = 0;
+
+            phases.forEach((phase, index) => {
+                if (phase.completed) {
+                    totalProgress += phase.weight * 100;
+                }
+
+                // Lógica de bloqueo secuencial
+                const isLocked = index > 0 && !phases[index - 1].completed;
+
+                const card = document.createElement('div');
+                card.className = 'phase-card';
+                card.style.opacity = isLocked ? '0.5' : '1';
+
+                card.innerHTML = `
+                    <div class="phase-header">
+                        <label class="checkbox-label">
+                            <input type="checkbox" ${phase.completed ? 'checked' : ''} ${isLocked ? 'disabled' : ''}
+                                   onchange="togglePhase(${phase.id}, this.checked)">
+                            <span>${phase.name} (${Math.round(phase.weight * 100)}%)</span>
+                        </label>
+                        <span>${phase.completed ? 'Completado' : (isLocked ? 'Bloqueado' : 'Pendiente')}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('global-progress').style.width = totalProgress + '%';
+        }
+
+        function togglePhase(id, isChecked) {
+            const phase = phases.find(p => p.id === id);
+            phase.completed = isChecked;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
