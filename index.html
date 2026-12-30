@@ -1,29 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
     <title>Control Fabricación Contenedor</title>
     <style>
-        * { box-sizing: border-box; font-family: sans-serif; }
-        body { background: #1a1a1a; color: #fff; margin: 0; padding: 20px; }
-        .progress-container { background: #333; height: 20px; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
-        .progress-bar { background: #ffaa00; height: 100%; width: 0%; transition: width 0.3s; }
-        .phase-card { background: #2a2a2a; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-        .phase-header { display: flex; justify-content: space-between; align-items: center; }
-        .checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        input[type="checkbox"] { transform: scale(1.5); }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #1a1a1a; color: #f5f5f5; margin: 0; padding: 18px; }
+        h1 { margin: 0 0 12px; font-size: 1.4rem; letter-spacing: 0.02em; }
+        .summary-box { background: #242424; border: 1px solid #3a3a3a; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+        .summary-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .pct { font-size: 1.5rem; font-weight: 700; color: #ffaa00; }
+        .sub { color: #bdbdbd; font-size: 0.9rem; }
+        .progress-container { background: #383838; height: 18px; border-radius: 9px; overflow: hidden; }
+        .progress-bar { background: #ffaa00; height: 100%; width: 0%; transition: width 0.25s ease; }
+        .next-banner { background: #2c2414; border-left: 4px solid #ffaa00; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+        .next-label { font-size: 0.78rem; text-transform: uppercase; color: #ffaa00; font-weight: 700; }
+        .next-title { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
+        .phase-card { background: #2a2a2a; border: 1px solid #383838; padding: 14px; border-radius: 8px; margin-bottom: 10px; }
+        .phase-card.active { border-color: #ffaa00; }
+        .phase-card.done { opacity: 0.78; }
+        .phase-card.locked { opacity: 0.45; }
+        .phase-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .checkbox-label { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+        input[type="checkbox"] { transform: scale(1.45); accent-color: #ffaa00; }
+        .badge { font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; background: #3a3a3a; white-space: nowrap; }
+        .badge.done { background: #1f4d2b; color: #9ef0b2; }
+        .badge.active { background: #593d07; color: #ffd166; }
+        .reset-btn { margin-top: 14px; width: 100%; padding: 12px; border: 1px solid #555; border-radius: 8px; background: transparent; color: #ddd; font-size: 0.95rem; cursor: pointer; }
     </style>
 </head>
 <body>
-
     <h1>Control de Fabricación</h1>
-    <div class="progress-container">
-        <div id="global-progress" class="progress-bar"></div>
+
+    <div class="summary-box">
+        <div class="summary-top">
+            <span class="pct" id="pct-text">0%</span>
+            <span class="sub" id="counts-text">0 de 9 fases</span>
+        </div>
+        <div class="progress-container">
+            <div id="global-progress" class="progress-bar"></div>
+        </div>
     </div>
+
+    <div class="next-banner" id="next-banner">
+        <div class="next-label">Siguiente paso pendiente</div>
+        <div class="next-title" id="next-phase-text">Cargando...</div>
+    </div>
+
     <div id="phases-container"></div>
 
+    <button class="reset-btn" onclick="resetProgress()">Reiniciar control (nuevo contenedor)</button>
+
     <script>
-        const phases = [
+        const STORAGE_KEY = 'dr_contenedor_fases_v1';
+        const defaultPhases = [
             { id: 1, name: "1. Estructura", weight: 0.15, completed: false },
             { id: 2, name: "2. Forrado Interior", weight: 0.20, completed: false },
             { id: 3, name: "3. Electricidad", weight: 0.15, completed: false },
@@ -35,23 +67,47 @@
             { id: 9, name: "9. Pruebas", weight: 0.02, completed: false }
         ];
 
+        function loadPhases() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (!Array.isArray(saved) || saved.length !== defaultPhases.length) return defaultPhases.map(p => ({ ...p }));
+                return defaultPhases.map(p => {
+                    const match = saved.find(s => s.id === p.id);
+                    return { ...p, completed: Boolean(match && match.completed) };
+                });
+            } catch {
+                return defaultPhases.map(p => ({ ...p }));
+            }
+        }
+
+        let phases = loadPhases();
+
+        function savePhases() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(phases));
+        }
+
         function render() {
             const container = document.getElementById('phases-container');
             container.innerHTML = '';
-            let totalProgress = 0;
+
+            let totalWeight = 0;
+            let completedCount = 0;
+            let nextPhase = null;
 
             phases.forEach((phase, index) => {
+                const isLocked = index > 0 && !phases[index - 1].completed;
                 if (phase.completed) {
-                    totalProgress += phase.weight * 100;
+                    totalWeight += phase.weight;
+                    completedCount++;
+                } else if (!isLocked && !nextPhase) {
+                    nextPhase = phase;
                 }
 
-                // Lógica de bloqueo secuencial
-                const isLocked = index > 0 && !phases[index - 1].completed;
+                const stateClass = phase.completed ? 'done' : (isLocked ? 'locked' : 'active');
+                const badgeText = phase.completed ? 'Completado' : (isLocked ? 'Bloqueado' : 'Siguiente');
 
                 const card = document.createElement('div');
-                card.className = 'phase-card';
-                card.style.opacity = isLocked ? '0.5' : '1';
-
+                card.className = `phase-card ${stateClass}`;
                 card.innerHTML = `
                     <div class="phase-header">
                         <label class="checkbox-label">
@@ -59,18 +115,36 @@
                                    onchange="togglePhase(${phase.id}, this.checked)">
                             <span>${phase.name} (${Math.round(phase.weight * 100)}%)</span>
                         </label>
-                        <span>${phase.completed ? 'Completado' : (isLocked ? 'Bloqueado' : 'Pendiente')}</span>
+                        <span class="badge ${stateClass}">${badgeText}</span>
                     </div>
                 `;
                 container.appendChild(card);
             });
 
-            document.getElementById('global-progress').style.width = totalProgress + '%';
+            const pct = Math.round(totalWeight * 100);
+            document.getElementById('global-progress').style.width = pct + '%';
+            document.getElementById('pct-text').textContent = pct + '%';
+            document.getElementById('counts-text').textContent = `${completedCount} de ${phases.length} fases`;
+            document.getElementById('next-phase-text').textContent = nextPhase
+                ? `${nextPhase.name} (${Math.round(nextPhase.weight * 100)}%)`
+                : 'Todas las fases completadas';
         }
 
         function togglePhase(id, isChecked) {
-            const phase = phases.find(p => p.id === id);
-            phase.completed = isChecked;
+            const idx = phases.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            phases[idx].completed = isChecked;
+            if (!isChecked) {
+                for (let i = idx + 1; i < phases.length; i++) phases[i].completed = false;
+            }
+            savePhases();
+            render();
+        }
+
+        function resetProgress() {
+            if (!confirm('¿Borrar el progreso actual y empezar de cero?')) return;
+            phases = defaultPhases.map(p => ({ ...p }));
+            savePhases();
             render();
         }
 
