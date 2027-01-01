@@ -1,283 +1,385 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#141414">
-    <title>Control Fabricación Contenedor</title>
-    <style>
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #141414; color: #f5f5f5; margin: 0; padding: 16px; padding-bottom: 40px; }
-        h1 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: 0.02em; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Fabricación de Contenedores</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --warning-border: #f59e0b;
+      --danger: #dc2626;
+      --radius: 10px;
+    }
 
-        .summary-box { background: #202020; border: 1px solid #333; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-        .summary-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-        .pct { font-size: 1.6rem; font-weight: 700; color: #ffaa00; }
-        .sub { color: #b5b5b5; font-size: 0.9rem; }
-        .progress-container { background: #333; height: 14px; border-radius: 7px; overflow: hidden; }
-        .progress-bar { background: #ffaa00; height: 100%; width: 0%; transition: width 0.25s ease; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        .next-banner { background: #292112; border-left: 4px solid #ffaa00; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
-        .next-label { font-size: 0.75rem; text-transform: uppercase; color: #ffaa00; font-weight: 700; letter-spacing: 0.04em; }
-        .next-title { font-size: 1rem; font-weight: 600; margin-top: 3px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
 
-        .phase-card { background: #202020; border: 1px solid #333; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
-        .phase-card.active { border-color: #ffaa00; }
-        .phase-card.done { border-color: #2f6f41; }
-        .phase-card.locked { opacity: 0.5; }
+    .app-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-        .phase-header { padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
-        .phase-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .phase-name { font-weight: 600; font-size: 1rem; }
-        .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: #333; white-space: nowrap; }
-        .badge.done { background: #1f4d2b; color: #9ef0b2; }
-        .badge.active { background: #593d07; color: #ffd166; }
+    header {
+      background: var(--card);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .phase-mini-bar-wrap { display: flex; align-items: center; gap: 10px; }
-        .phase-mini-bar-bg { flex: 1; background: #333; height: 8px; border-radius: 4px; overflow: hidden; }
-        .phase-mini-bar-fill { background: #ffaa00; height: 100%; width: 0%; transition: width 0.2s ease; }
-        .phase-card.done .phase-mini-bar-fill { background: #38a169; }
-        .phase-pct-label { font-size: 0.85rem; font-weight: 600; color: #ddd; min-width: 40px; text-align: right; }
+    header h1 {
+      font-size: 1.35rem;
+      color: var(--text);
+    }
 
-        .tasks-list { border-top: 1px solid #303030; padding: 8px 14px 12px; background: #1a1a1a; display: none; }
-        .tasks-list.open { display: block; }
-        .task-item { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid #282828; cursor: pointer; }
-        .task-item:last-child { border-bottom: none; }
-        .task-item input[type="checkbox"] { transform: scale(1.35); accent-color: #ffaa00; flex-shrink: 0; }
-        .task-item span { font-size: 0.95rem; line-height: 1.3; }
-        .task-item.checked span { color: #8c8c8c; text-decoration: line-through; }
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
 
-        .reset-btn { margin-top: 16px; width: 100%; padding: 12px; border: 1px solid #4a4a4a; border-radius: 8px; background: transparent; color: #ccc; font-size: 0.95rem; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Control de Fabricación</h1>
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
 
-    <div class="summary-box">
-        <div class="summary-top">
-            <span class="pct" id="pct-text">0%</span>
-            <span class="sub" id="counts-text">0 de 9 fases completadas</span>
-        </div>
-        <div class="progress-container">
-            <div id="global-progress" class="progress-bar"></div>
-        </div>
-    </div>
+    .btn:hover {
+      background: var(--primary-hover);
+    }
 
-    <div class="next-banner">
-        <div class="next-label">Siguiente tarea pendiente</div>
-        <div class="next-title" id="next-task-text">Cargando...</div>
-    </div>
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-    <div id="phases-container"></div>
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
 
-    <button class="reset-btn" onclick="resetProgress()">Reiniciar control (nuevo contenedor)</button>
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
 
-    <script>
-        const STORAGE_KEY = 'dr_contenedor_subtareas_v2';
+    .btn-small {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
 
-        const defaultPhases = [
-            {
-                id: 1, name: "1. Estructura", weight: 0.15,
-                tasks: [
-                    { id: "1.1", name: "Apertura de registro 1", done: false },
-                    { id: "1.2", name: "Apertura de registro 2", done: false },
-                    { id: "1.3", name: "Apertura de registro 3", done: false },
-                    { id: "1.4", name: "Refuerzos y soldadura de registros", done: false },
-                    { id: "1.5", name: "Refuerzos estructurales generales", done: false }
-                ]
-            },
-            {
-                id: 2, name: "2. Forrado Interior", weight: 0.20,
-                tasks: [
-                    { id: "2.1", name: "Aislamiento y panelado interior", done: false },
-                    { id: "2.2", name: "Sellado estanco de juntas", done: false }
-                ]
-            },
-            {
-                id: 3, name: "3. Electricidad", weight: 0.15,
-                tasks: [
-                    { id: "3.1", name: "Instalaciones eléctricas normativas", done: false },
-                    { id: "3.2", name: "Cuadro, protecciones e iluminación", done: false }
-                ]
-            },
-            {
-                id: 4, name: "4. Suelo", weight: 0.10,
-                tasks: [
-                    { id: "4.1", name: "Acondicionamiento y pavimento", done: false }
-                ]
-            },
-            {
-                id: 5, name: "5. Pintura", weight: 0.15,
-                tasks: [
-                    { id: "5.1", name: "Preparación de superficies", done: false },
-                    { id: "5.2", name: "Tratamiento con clorocaucho", done: false }
-                ]
-            },
-            {
-                id: 6, name: "6. Equipamiento y Mobiliario", weight: 0.15,
-                tasks: [
-                    { id: "6.1", name: "Montaje de mobiliario con sistemas de seguridad", done: false }
-                ]
-            },
-            {
-                id: 7, name: "7. Vinilos", weight: 0.05,
-                tasks: [
-                    { id: "7.1", name: "Rotulación y vinilos", done: false }
-                ]
-            },
-            {
-                id: 8, name: "8. Limpieza", weight: 0.03,
-                tasks: [
-                    { id: "8.1", name: "Limpieza general de entrega", done: false }
-                ]
-            },
-            {
-                id: 9, name: "9. Pruebas", weight: 0.02,
-                tasks: [
-                    { id: "9.1", name: "Verificación y pruebas finales", done: false }
-                ]
-            }
-        ];
+    /* Selector de contenedores */
+    #selector-contenedores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
 
-        function loadState() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (!saved) return defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t })) }));
-                return defaultPhases.map(p => {
-                    const sp = saved.find(x => x.id === p.id);
-                    return {
-                        ...p,
-                        tasks: p.tasks.map(t => {
-                            const st = sp?.tasks?.find(x => x.id === t.id);
-                            return { ...t, done: Boolean(st?.done) };
-                        })
-                    };
-                });
-            } catch {
-                return defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t })) }));
-            }
-        }
+    .unit-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
 
-        let phases = loadState();
-        let openPhaseId = null;
+    .unit-btn:hover {
+      border-color: var(--primary);
+    }
 
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(phases));
-        }
+    .unit-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-        function isPhaseComplete(phase) {
-            return phase.tasks.length > 0 && phase.tasks.every(t => t.done);
-        }
+    .unit-btn .badge {
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.08);
+    }
 
-        function getPhaseProgress(phase) {
-            if (!phase.tasks.length) return 0;
-            const doneCount = phase.tasks.filter(t => t.done).length;
-            return doneCount / phase.tasks.length;
-        }
+    .unit-btn.active .badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
 
-        function render() {
-            const container = document.getElementById('phases-container');
-            container.innerHTML = '';
+    /* Vista Resumen */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
 
-            let globalProgress = 0;
-            let completedPhases = 0;
-            let nextTaskLabel = null;
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
 
-            const firstIncompleteIdx = phases.findIndex(p => !isPhaseComplete(p));
-            if (openPhaseId === null && firstIncompleteIdx !== -1) {
-                openPhaseId = phases[firstIncompleteIdx].id;
-            }
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+    }
 
-            phases.forEach((phase, idx) => {
-                const isLocked = idx > 0 && !isPhaseComplete(phases[idx - 1]);
-                const complete = isPhaseComplete(phase);
-                const frac = getPhaseProgress(phase);
-                const phasePct = Math.round(frac * 100);
+    .summary-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-                globalProgress += frac * phase.weight;
-                if (complete) completedPhases++;
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
 
-                if (!isLocked && !complete && !nextTaskLabel) {
-                    const nextTask = phase.tasks.find(t => !t.done);
-                    if (nextTask) nextTaskLabel = `${phase.name} → ${nextTask.name}`;
-                }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
 
-                const stateClass = complete ? 'done' : (isLocked ? 'locked' : 'active');
-                const badgeText = complete ? 'Completada' : (isLocked ? 'Bloqueada' : 'En curso');
-                const isOpen = openPhaseId === phase.id;
+    .progress-bar-fill.done {
+      background: var(--success);
+    }
 
-                const card = document.createElement('div');
-                card.className = `phase-card ${stateClass}`;
+    .progress-bar-fill.pending {
+      background: var(--warning);
+    }
 
-                const tasksHtml = phase.tasks.map(t => `
-                    <label class="task-item ${t.done ? 'checked' : ''}">
-                        <input type="checkbox" ${t.done ? 'checked' : ''} ${isLocked ? 'disabled' : ''}
-                               onchange="toggleTask(${phase.id}, '${t.id}', this.checked)">
-                        <span>${t.name}</span>
-                    </label>
-                `).join('');
+    .summary-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-                card.innerHTML = `
-                    <div class="phase-header" onclick="toggleOpen(${phase.id})">
-                        <div class="phase-title-row">
-                            <span class="phase-name">${phase.name} (${Math.round(phase.weight * 100)}%)</span>
-                            <span class="badge ${stateClass}">${badgeText}</span>
-                        </div>
-                        <div class="phase-mini-bar-wrap">
-                            <div class="phase-mini-bar-bg">
-                                <div class="phase-mini-bar-fill" style="width:${phasePct}%"></div>
-                            </div>
-                            <span class="phase-pct-label">${phasePct}%</span>
-                        </div>
-                    </div>
-                    <div class="tasks-list ${isOpen ? 'open' : ''}">
-                        ${tasksHtml}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
+    /* Vista Detalle */
+    .unit-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
 
-            const globalPct = Math.round(globalProgress * 100);
-            document.getElementById('global-progress').style.width = globalPct + '%';
-            document.getElementById('pct-text').textContent = globalPct + '%';
-            document.getElementById('counts-text').textContent = `${completedPhases} de ${phases.length} fases completadas`;
-            document.getElementById('next-task-text').textContent = nextTaskLabel || 'Todas las fases completadas';
-        }
+    .unit-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
 
-        function toggleOpen(phaseId) {
-            openPhaseId = openPhaseId === phaseId ? null : phaseId;
-            render();
-        }
+    .percent-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
 
-        function toggleTask(phaseId, taskId, isChecked) {
-            const pIdx = phases.findIndex(p => p.id === phaseId);
-            if (pIdx === -1) return;
-            const task = phases[pIdx].tasks.find(t => t.id === taskId);
-            if (!task) return;
+    .percent-big.done {
+      color: var(--success);
+    }
 
-            task.done = isChecked;
+    /* Aviso / Alerta naranja */
+    .alert-box {
+      background: var(--warning-bg);
+      border-left: 5px solid var(--warning-border);
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
 
-            if (!isPhaseComplete(phases[pIdx])) {
-                for (let i = pIdx + 1; i < phases.length; i++) {
-                    phases[i].tasks.forEach(t => { t.done = false; });
-                }
-            } else if (pIdx + 1 < phases.length) {
-                openPhaseId = phases[pIdx + 1].id;
-            }
+    .alert-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
 
-            saveState();
-            render();
-        }
+    /* Capítulos / Fases */
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
 
-        function resetProgress() {
-            if (!confirm('¿Borrar todo el progreso y empezar un nuevo contenedor?')) return;
-            phases = defaultPhases.map(p => ({ ...p, tasks: p.tasks.map(t => ({ ...t, done: false })) }));
-            openPhaseId = phases[0].id;
-            saveState();
-            render();
-        }
+    .chapter-card.incomplete {
+      border-left: 6px solid var(--warning);
+    }
 
-        render();
-    </script>
-</body>
-</html>
+    .chapter-card.complete {
+      border-left: 6px solid var(--success);
+    }
+
+    .chapter-header {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .chapter-card.incomplete .chapter-header {
+      background: #fffbeb;
+    }
+
+    .chapter-card.complete .chapter-header {
+      background: #f0fdf4;
+    }
+
+    .chapter-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .status-pill.pending {
+      background: var(--warning-bg);
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-pill.done {
+      background: var(--success-bg);
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .chapter-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .task-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+      accent-color: var(--success);
+    }
+
+    .task-label.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .add-inline-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .add-inline-form input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .add-chapter-panel {
+      background: var(--card);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .add-chapter-panel h3 {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .add-chapter-
