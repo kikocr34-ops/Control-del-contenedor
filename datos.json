@@ -1,0 +1,1160 @@
+{
+  "activeView": 1,
+  "containers": [
+    {
+      "id": 1,
+      "name": "Contenedor 1",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Contenedor 2",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Contenedor 3",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Contenedor 4",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Contenedor 5",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Contenedor 6",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Contenedor 7",
+      "note": "",
+      "chapters": [
+        {
+          "id": "c1",
+          "title": "1. Estructura",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t1",
+              "text": "Preparación, cortes y refuerzos estructurales",
+              "done": false
+            },
+            {
+              "id": "t2",
+              "text": "Soldadura y revisión dimensional",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "title": "2. Forrado interior",
+          "open": true,
+          "tasks": [
+            {
+              "id": "t3",
+              "text": "Aislamiento térmico/acústico",
+              "done": false
+            },
+            {
+              "id": "t4",
+              "text": "Montaje de paneles interiores",
+              "done": false
+            },
+            {
+              "id": "t5",
+              "text": "Sellado con masilla de poliuretano blanca",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c3",
+          "title": "3. Electricidad",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t6",
+              "text": "Tendido de líneas y canalizaciones",
+              "done": false
+            },
+            {
+              "id": "t7",
+              "text": "Cuadro, protecciones e iluminación",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c4",
+          "title": "4. Suelo",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t8",
+              "text": "Nivelación y base",
+              "done": false
+            },
+            {
+              "id": "t9",
+              "text": "Colocación y remates perimetrales",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c5",
+          "title": "5. Pintura",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t10",
+              "text": "Preparación e imprimación",
+              "done": false
+            },
+            {
+              "id": "t11",
+              "text": "Acabado exterior e interior",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c6",
+          "title": "6. Equipamiento y mobiliario",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t12",
+              "text": "Equipamiento técnico",
+              "done": false
+            },
+            {
+              "id": "t13",
+              "text": "Mobiliario y anclajes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c7",
+          "title": "7. Vinilos",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t14",
+              "text": "Rotulación y vinilos",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c8",
+          "title": "8. Limpieza general",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t15",
+              "text": "Limpieza integral de entrega",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "c9",
+          "title": "9. Pruebas",
+          "open": false,
+          "tasks": [
+            {
+              "id": "t16",
+              "text": "Prueba eléctrica",
+              "done": false
+            },
+            {
+              "id": "t17",
+              "text": "Prueba de aire acondicionado",
+              "done": false
+            },
+            {
+              "id": "t18",
+              "text": "Prueba de ventilación mecánica",
+              "done": false
+            },
+            {
+              "id": "t19",
+              "text": "Prueba de estanqueidad",
+              "done": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
