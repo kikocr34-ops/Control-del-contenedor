@@ -382,4 +382,517 @@
       color: var(--primary);
     }
 
-    .add-chapter-
+    .add-chapter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .add-chapter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Toast de aviso flotante */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      max-width: 360px;
+      background: #92400e;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      display: none;
+      z-index: 1000;
+      border-left: 5px solid #fbbf24;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 2px 6px;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div>
+        <h1>Gestión de Fabricación de Contenedores</h1>
+        <p id="header-subtitle">Resumen general de los contenedores del pedido</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="addContainer()">+ Nuevo contenedor</button>
+        <button class="btn btn-outline" onclick="resetAllData()" style="color:var(--danger);">Reiniciar datos</button>
+      </div>
+    </header>
+
+    <!-- Selector de contenedores (Resumen + 1 al 7+) -->
+    <div id="selector-contenedores"></div>
+
+    <!-- Contenido dinámico -->
+    <main id="app-content"></main>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "contenedores_fabricacion_v1";
+
+    // Plantilla base con las 9 fases y subtareas definidas
+    function getDefaultChapters() {
+      return [
+        {
+          id: "fase-1",
+          title: "1. Estructura",
+          tasks: [
+            { id: "t-1-1", text: "Preparación y corte de huecos / refuerzos estructurales", done: false },
+            { id: "t-1-2", text: "Soldadura y comprobación estructural", done: false }
+          ]
+        },
+        {
+          id: "fase-2",
+          title: "2. Forrado interior",
+          tasks: [
+            { id: "t-2-1", text: "Aislamiento interior", done: false },
+            { id: "t-2-2", text: "Colocación de tableros fenólicos", done: false },
+            { id: "t-2-3", text: "Sellado del interior con masilla de poliuretano blanca", done: false }
+          ]
+        },
+        {
+          id: "fase-3",
+          title: "3. Electricidad",
+          tasks: [
+            { id: "t-3-1", text: "Canalizaciones y cableado eléctrico", done: false },
+            { id: "t-3-2", text: "Cuadro eléctrico, mecanismos e iluminación", done: false }
+          ]
+        },
+        {
+          id: "fase-4",
+          title: "4. Suelo",
+          tasks: [
+            { id: "t-4-1", text: "Preparación de base y nivelación", done: false },
+            { id: "t-4-2", text: "Colocación y remate de suelo", done: false }
+          ]
+        },
+        {
+          id: "fase-5",
+          title: "5. Pintura",
+          tasks: [
+            { id: "t-5-1", text: "Preparación de superficies e imprimación", done: false },
+            { id: "t-5-2", text: "Pintura de acabado", done: false }
+          ]
+        },
+        {
+          id: "fase-6",
+          title: "6. Equipamiento y mobiliario",
+          tasks: [
+            { id: "t-6-1", text: "Instalación de equipamiento técnico", done: false },
+            { id: "t-6-2", text: "Montaje y fijación de mobiliario", done: false }
+          ]
+        },
+        {
+          id: "fase-7",
+          title: "7. Vinilos",
+          tasks: [
+            { id: "t-7-1", text: "Colocación de vinilos y rotulación", done: false }
+          ]
+        },
+        {
+          id: "fase-8",
+          title: "8. Limpieza general",
+          tasks: [
+            { id: "t-8-1", text: "Limpieza interior y exterior completa", done: false }
+          ]
+        },
+        {
+          id: "fase-9",
+          title: "9. Pruebas",
+          tasks: [
+            { id: "t-9-1", text: "Prueba de electricidad", done: false },
+            { id: "t-9-2", text: "Prueba del aire acondicionado", done: false },
+            { id: "t-9-3", text: "Prueba de la ventilación mecánica", done: false },
+            { id: "t-9-4", text: "Pruebas de estanqueidad", done: false }
+          ]
+        }
+      ];
+    }
+
+    function createInitialState() {
+      const containers = [];
+      for (let i = 1; i <= 7; i++) {
+        containers.push({
+          id: i,
+          name: `Contenedor ${i}`,
+          chapters: JSON.parse(JSON.stringify(getDefaultChapters()))
+        });
+      }
+      return {
+        activeView: "summary", // "summary" o número de id del contenedor
+        containers
+      };
+    }
+
+    let state = loadState();
+    let toastTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.style.display = "none";
+      }, 4500);
+    }
+
+    function calcContainerStats(container) {
+      let total = 0;
+      let done = 0;
+      let incompleteChapters = 0;
+      container.chapters.forEach(ch => {
+        const chTotal = ch.tasks.length;
+        const chDone = ch.tasks.filter(t => t.done).length;
+        total += chTotal;
+        done += chDone;
+        if (chTotal === 0 || chDone < chTotal) {
+          incompleteChapters++;
+        }
+      });
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { total, done, percent, incompleteChapters };
+    }
+
+    function calcChapterStats(chapter) {
+      const total = chapter.tasks.length;
+      const done = chapter.tasks.filter(t => t.done).length;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      const isComplete = total > 0 && done === total;
+      return { total, done, percent, isComplete };
+    }
+
+    function selectView(viewId) {
+      state.activeView = viewId;
+      saveState();
+      render();
+    }
+
+    function addContainer() {
+      const nextNum = state.containers.length + 1;
+      state.containers.push({
+        id: Date.now(),
+        name: `Contenedor ${nextNum}`,
+        chapters: JSON.parse(JSON.stringify(getDefaultChapters()))
+      });
+      state.activeView = state.containers[state.containers.length - 1].id;
+      saveState();
+      render();
+      showToast(`Añadido Contenedor ${nextNum}`);
+    }
+
+    function resetAllData() {
+      if (confirm("¿Seguro que quieres reiniciar todos los datos de los contenedores? Se perderán las marcas guardadas.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = createInitialState();
+        render();
+      }
+    }
+
+    function toggleTask(containerId, chapterIndex, taskId) {
+      const container = state.containers.find(c => c.id === containerId);
+      if (!container) return;
+      const chapter = container.chapters[chapterIndex];
+      const task = chapter.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      task.done = !task.done;
+
+      // Si está marcando una tarea en un capítulo posterior y hay anteriores incompletos, lanzar aviso
+      if (task.done) {
+        const previousIncomplete = [];
+        for (let i = 0; i < chapterIndex; i++) {
+          const prev = container.chapters[i];
+          const prevStats = calcChapterStats(prev);
+          if (!prevStats.isComplete) {
+            previousIncomplete.push(prev.title);
+          }
+        }
+        if (previousIncomplete.length > 0) {
+          showToast(`Aviso: Has avanzado en "${chapter.title}", pero aún tienes pendientes tareas en: ${previousIncomplete.join(", ")}.`);
+        }
+      }
+
+      saveState();
+      render();
+    }
+
+    function addSubtask(event, containerId, chapterIndex) {
+      event.preventDefault();
+      const input = document.getElementById(`new-task-${chapterIndex}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = state.containers.find(c => c.id === containerId);
+      if (!container) return;
+
+      container.chapters[chapterIndex].tasks.push({
+        id: "t-" + Date.now(),
+        text,
+        done: false
+      });
+
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function deleteSubtask(containerId, chapterIndex, taskId) {
+      const container = state.containers.find(c => c.id === containerId);
+      if (!container) return;
+      if (!confirm("¿Eliminar esta subtarea?")) return;
+
+      container.chapters[chapterIndex].tasks = container.chapters[chapterIndex].tasks.filter(t => t.id !== taskId);
+      saveState();
+      render();
+    }
+
+    function addChapter(event, containerId) {
+      event.preventDefault();
+      const input = document.getElementById("new-chapter-title");
+      const title = input.value.trim();
+      if (!title) return;
+
+      const container = state.containers.find(c => c.id === containerId);
+      if (!container) return;
+
+      container.chapters.push({
+        id: "fase-" + Date.now(),
+        title,
+        tasks: []
+      });
+
+      input.value = "";
+      saveState();
+      render();
+      showToast(`Nuevo capítulo "${title}" añadido.`);
+    }
+
+    function deleteChapter(containerId, chapterIndex) {
+      const container = state.containers.find(c => c.id === containerId);
+      if (!container) return;
+      if (!confirm(`¿Eliminar el capítulo "${container.chapters[chapterIndex].title}"?`)) return;
+
+      container.chapters.splice(chapterIndex, 1);
+      saveState();
+      render();
+    }
+
+    function renderSelector() {
+      const selector = document.getElementById("selector-contenedores");
+      let html = `
+        <button class="unit-btn ${state.activeView === "summary" ? "active" : ""}" onclick="selectView('summary')">
+          📊 Resumen General
+        </button>
+      `;
+
+      state.containers.forEach((c, idx) => {
+        const stats = calcContainerStats(c);
+        html += `
+          <button class="unit-btn ${state.activeView === c.id ? "active" : ""}" onclick="selectView(${c.id})">
+            #${idx + 1}
+            <span class="badge">${stats.percent}%</span>
+          </button>
+        `;
+      });
+
+      selector.innerHTML = html;
+    }
+
+    function renderSummary() {
+      document.getElementById("header-subtitle").textContent = `Resumen general (${state.containers.length} contenedores en seguimiento)`;
+
+      let totalTasksAll = 0;
+      let doneTasksAll = 0;
+      state.containers.forEach(c => {
+        const s = calcContainerStats(c);
+        totalTasksAll += s.total;
+        doneTasksAll += s.done;
+      });
+      const globalPercent = totalTasksAll === 0 ? 0 : Math.round((doneTasksAll / totalTasksAll) * 100);
+
+      let html = `
+        <div class="unit-header">
+          <div class="unit-header-top">
+            <div>
+              <h2>Avance global del pedido</h2>
+              <p class="summary-meta">${doneTasksAll} de ${totalTasksAll} subtareas completadas en total</p>
+            </div>
+            <div class="percent-big ${globalPercent === 100 ? "done" : ""}">${globalPercent}%</div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill ${globalPercent === 100 ? "done" : (globalPercent > 0 ? "pending" : "")}" style="width:${globalPercent}%"></div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+      `;
+
+      state.containers.forEach((c, idx) => {
+        const s = calcContainerStats(c);
+        const barClass = s.percent === 100 ? "done" : (s.percent > 0 ? "pending" : "");
+        html += `
+          <div class="summary-card" onclick="selectView(${c.id})">
+            <h3>
+              <span>Contenedor ${idx + 1}</span>
+              <span style="color:${s.percent === 100 ? "var(--success)" : "var(--warning)"};">${s.percent}%</span>
+            </h3>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill ${barClass}" style="width:${s.percent}%"></div>
+            </div>
+            <div class="summary-meta">
+              ${s.done}/${s.total} tareas · ${s.incompleteChapters === 0 ? "✅ Terminado" : `⚠️ ${s.incompleteChapters} fases pendientes`}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      document.getElementById("app-content").innerHTML = html;
+    }
+
+    function renderContainerDetail(container) {
+      const idx = state.containers.findIndex(c => c.id === container.id);
+      const stats = calcContainerStats(container);
+      document.getElementById("header-subtitle").textContent = `Editando Contenedor ${idx + 1}`;
+
+      let html = `
+        <div class="unit-header">
+          <div class="unit-header-top">
+            <div>
+              <h2>Contenedor ${idx + 1}</h2>
+              <p class="summary-meta">${stats.done} de ${stats.total} subtareas completadas</p>
+            </div>
+            <div class="percent-big ${stats.percent === 100 ? "done" : ""}">${stats.percent}%</div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill ${stats.percent === 100 ? "done" : (stats.percent > 0 ? "pending" : "")}" style="width:${stats.percent}%"></div>
+          </div>
+        </div>
+      `;
+
+      if (stats.incompleteChapters > 0) {
+        html += `
+          <div class="alert-box">
+            <strong>⚠️ Fases incompletas en este contenedor</strong>
+            Tienes <b>${stats.incompleteChapters}</b> capítulo(s) marcados en naranja con tareas pendientes. Puedes seguir avanzando en otros capítulos, pero la aplicación te avisará hasta que los completes.
+          </div>
+        `;
+      }
+
+      container.chapters.forEach((chapter, chIndex) => {
+        const chStats = calcChapterStats(chapter);
+        const cardClass = chStats.isComplete ? "complete" : "incomplete";
+        const pillClass = chStats.isComplete ? "done" : "pending";
+        const pillText = chStats.isComplete ? "✅ Completado (100%)" : `⚠️ Pendiente (${chStats.percent}%)`;
+
+        html += `
+          <div class="chapter-card ${cardClass}">
+            <div class="chapter-header">
+              <div class="chapter-title">
+                <span>${chapter.title}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="status-pill ${pillClass}">${pillText}</span>
+                <button class="delete-btn" title="Eliminar capítulo" onclick="deleteChapter(${container.id}, ${chIndex})">🗑️</button>
+              </div>
+            </div>
+            <div class="chapter-body">
+              <ul class="task-list">
+        `;
+
+        if (chapter.tasks.length === 0) {
+          html += `<li class="summary-meta" style="padding:6px 0;">Aún no hay subtareas en este capítulo. Añade una abajo.</li>`;
+        } else {
+          chapter.tasks.forEach(task => {
+            html += `
+              <li class="task-item">
+                <label class="task-label ${task.done ? "checked" : ""}">
+                  <input type="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask(${container.id}, ${chIndex}, '${task.id}')" />
+                  <span>${task.text}</span>
+                </label>
+                <button class="delete-btn" title="Eliminar subtarea" onclick="deleteSubtask(${container.id}, ${chIndex}, '${task.id}')">✕</button>
+              </li>
+            `;
+          });
+        }
+
+        html += `
+              </ul>
+              <form class="add-inline-form" onsubmit="addSubtask(event, ${container.id}, ${chIndex})">
+                <input type="text" id="new-task-${chIndex}" placeholder="Añadir nueva subtarea a este capítulo..." />
+                <button type="submit" class="btn btn-small">+ Añadir</button>
+              </form>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="add-chapter-panel">
+          <h3>+ Añadir nuevo capítulo a este contenedor</h3>
+          <form class="add-chapter-form" onsubmit="addChapter(event, ${container.id})">
+            <input type="text" id="new-chapter-title" placeholder="Ej: 10. Embalaje y transporte" />
+            <button type="submit" class="btn">Añadir capítulo</button>
+          </form>
+        </div>
+      `;
+
+      document.getElementById("app-content").innerHTML = html;
+    }
+
+    function render() {
+      renderSelector();
+      if (state.activeView === "summary") {
+        renderSummary();
+      } else {
+        const container = state.containers.find(c => c.id === state.activeView);
+        if (container) {
+          renderContainerDetail(container);
+        } else {
+          state.activeView = "summary";
+          renderSummary();
+        }
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
