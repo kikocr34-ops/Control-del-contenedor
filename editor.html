@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Fabricación · Contenedores</title>
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest-editor.json" />
+  <title>Editor Taller · Control de Fabricación</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -70,9 +72,7 @@
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        padding: 14px 16px;
-      }
+      .topbar { padding: 14px 16px; }
       .brand-block {
         width: 100%;
         flex-direction: column;
@@ -351,7 +351,7 @@
           onerror="this.style.display='none'"
         />
         <div>
-          <h1>Control de Fabricación de Contenedores</h1>
+          <h1>Editor de Taller · Contenedores</h1>
           <p id="subtitle">Seguimiento en tiempo real</p>
         </div>
       </div>
@@ -687,6 +687,12 @@
       const current = state.containers.find(x => x.id === state.activeView);
       if (current) renderDetail(current);
       else { state.activeView = "summary"; renderSummary(); }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
     }
 
     render();
