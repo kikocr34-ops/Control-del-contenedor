@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Fabricación · Contenedores</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 18px;
+      line-height: 1.45;
+    }
+
+    .app { max-width: 1180px; margin: 0 auto; }
+
+    .topbar {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 92px;
+      width: auto;
+      max-width: 340px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: transparent;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+      .brand-block {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .brand-logo {
+        height: 84px;
+        max-width: 100%;
+      }
+    }
+
+    .topbar h1 { font-size: 1.35rem; font-weight: 700; }
+    .topbar p { color: var(--muted); font-size: 0.88rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary { background: var(--accent-2); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    button.danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    button.sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    #selector-contenedores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .unit-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .unit-tab.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-pct {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent);
+    }
+
+    .unit-tab.active .pill-pct { background: rgba(0, 0, 0, 0.28); color: #fff; }
+
+    .kpi-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .kpi-num.ok { color: var(--ok); }
+
+    .bar {
+      height: 11px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--warn), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .bar > i.ok { background: linear-gradient(90deg, #16a34a, var(--ok)); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-title { font-weight: 700; font-size: 1.02rem; }
+    .card-sub { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+
+    .alert {
+      background: var(--warn-bg);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-left: 5px solid var(--warn);
+      color: #fde68a;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--warn);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .chapter.done { border-left-color: var(--ok); }
+
+    .chapter-head {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.55);
+      cursor: pointer;
+    }
+
+    .chapter-title { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .chapter.done .badge {
+      background: var(--ok-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .chapter-body { padding: 10px 16px 16px; border-top: 1px solid var(--border); }
+    .chapter.collapsed .chapter-body { display: none; }
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    .task:last-child { border-bottom: none; }
+
+    .task label {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .task input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .task.done span { text-decoration: line-through; color: var(--muted); }
+
+    .row-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+    .add-box {
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .meta-edit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 390px;
+      background: #1e293b;
+      color: #fde68a;
+      border: 1px solid var(--warn);
+      border-left: 6px solid var(--warn);
+      padding: 12px 15px;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 999;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-block">
+        <img
+          src="./logo.png"
+          alt="Logo de planta"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1>Control de Fabricación de Contenedores</h1>
+          <p id="subtitle">Seguimiento en tiempo real</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="addContainer()">+ Contenedor</button>
+        <button onclick="exportJSON()">Exportar JSON</button>
+        <button onclick="document.getElementById('import-file').click()">Importar JSON</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none" onchange="importJSON(event)" />
+        <button class="danger" onclick="resetData()">Reiniciar</button>
+      </div>
+    </header>
+
+    <nav id="selector-contenedores"></nav>
+    <main id="app-content"></main>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "contenedores_fabricacion_pro_v1";
+
+    const DEFAULT_CHAPTERS = () => [
+      { id: "c1", title: "1. Estructura", open: true, tasks: [
+        { id: "t1", text: "Preparación, cortes y refuerzos estructurales", done: false },
+        { id: "t2", text: "Soldadura y revisión dimensional", done: false }
+      ]},
+      { id: "c2", title: "2. Forrado interior", open: true, tasks: [
+        { id: "t3", text: "Aislamiento térmico/acústico", done: false },
+        { id: "t4", text: "Montaje de paneles interiores", done: false },
+        { id: "t5", text: "Sellado con masilla de poliuretano blanca", done: false }
+      ]},
+      { id: "c3", title: "3. Electricidad", open: false, tasks: [
+        { id: "t6", text: "Tendido de líneas y canalizaciones", done: false },
+        { id: "t7", text: "Cuadro, protecciones e iluminación", done: false }
+      ]},
+      { id: "c4", title: "4. Suelo", open: false, tasks: [
+        { id: "t8", text: "Nivelación y base", done: false },
+        { id: "t9", text: "Colocación y remates perimetrales", done: false }
+      ]},
+      { id: "c5", title: "5. Pintura", open: false, tasks: [
+        { id: "t10", text: "Preparación e imprimación", done: false },
+        { id: "t11", text: "Acabado exterior e interior", done: false }
+      ]},
+      { id: "c6", title: "6. Equipamiento y mobiliario", open: false, tasks: [
+        { id: "t12", text: "Equipamiento técnico", done: false },
+        { id: "t13", text: "Mobiliario y anclajes", done: false }
+      ]},
+      { id: "c7", title: "7. Vinilos", open: false, tasks: [
+        { id: "t14", text: "Rotulación y vinilos", done: false }
+      ]},
+      { id: "c8", title: "8. Limpieza general", open: false, tasks: [
+        { id: "t15", text: "Limpieza integral de entrega", done: false }
+      ]},
+      { id: "c9", title: "9. Pruebas", open: false, tasks: [
+        { id: "t16", text: "Prueba eléctrica", done: false },
+        { id: "t17", text: "Prueba de aire acondicionado", done: false },
+        { id: "t18", text: "Prueba de ventilación mecánica", done: false },
+        { id: "t19", text: "Prueba de estanqueidad", done: false }
+      ]}
+    ];
+
+    function initState() {
+      const containers = Array.from({ length: 7 }, (_, i) => ({
+        id: i + 1,
+        name: `Contenedor ${i + 1}`,
+        note: "",
+        chapters: DEFAULT_CHAPTERS()
+      }));
+      return { activeView: "summary", containers };
+    }
+
+    let state = loadState();
+    let toastTimer;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      return initState();
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    function stats(container) {
+      let total = 0, done = 0, pendingChapters = 0;
+      container.chapters.forEach(ch => {
+        const t = ch.tasks.length;
+        const d = ch.tasks.filter(x => x.done).length;
+        total += t;
+        done += d;
+        if (t === 0 || d < t) pendingChapters++;
+      });
+      return { total, done, pendingChapters, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function setView(v) { state.activeView = v; save(); render(); }
+
+    function addContainer() {
+      const nextId = Date.now();
+      const idx = state.containers.length + 1;
+      state.containers.push({ id: nextId, name: `Contenedor ${idx}`, note: "", chapters: DEFAULT_CHAPTERS() });
+      state.activeView = nextId;
+      save(); render(); toast(`Añadido Contenedor ${idx}`);
+    }
+
+    function updateMeta(id) {
+      const c = state.containers.find(x => x.id === id);
+      if (!c) return;
+      c.name = document.getElementById("meta-name").value.trim() || c.name;
+      c.note = document.getElementById("meta-note").value.trim();
+      save(); render(); toast("Ficha actualizada");
+    }
+
+    function toggleChapter(cId, chIdx) {
+      const c = state.containers.find(x => x.id === cId);
+      if (!c) return;
+      c.chapters[chIdx].open = !c.chapters[chIdx].open;
+      save(); render();
+    }
+
+    function toggleTask(cId, chIdx, tId) {
+      const c = state.containers.find(x => x.id === cId);
+      if (!c) return;
+      const ch = c.chapters[chIdx];
+      const task = ch.tasks.find(x => x.id === tId);
+      if (!task) return;
+      task.done = !task.done;
+
+      if (task.done) {
+        const prevPending = c.chapters.slice(0, chIdx).filter(prev => {
+          const d = prev.tasks.filter(x => x.done).length;
+          return prev.tasks.length === 0 || d < prev.tasks.length;
+        }).map(x => x.title);
+        if (prevPending.length) {
+          toast(`Aviso: avanzaste en ${ch.title}, pero quedan pendientes en: ${prevPending.join(", ")}.`);
+        }
+      }
+      save(); render();
+    }
+
+    function addTask(e, cId, chIdx) {
+      e.preventDefault();
+      const input = document.getElementById(`task-in-${chIdx}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const c = state.containers.find(x => x.id === cId);
+      c.chapters[chIdx].tasks.push({ id: "t-" + Date.now(), text, done: false });
+      input.value = "";
+      save(); render();
+    }
+
+    function addChapter(e, cId) {
+      e.preventDefault();
+      const input = document.getElementById("chap-in");
+      const title = input.value.trim();
+      if (!title) return;
+      const c = state.containers.find(x => x.id === cId);
+      c.chapters.push({ id: "c-" + Date.now(), title, open: true, tasks: [] });
+      input.value = "";
+      save(); render(); toast(`Capítulo "${title}" añadido`);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "contenedores-progreso.json";
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.containers)) throw new Error();
+          state = parsed; save(); render(); toast("Datos importados");
+        } catch (_) { toast("Archivo JSON no válido"); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetData() {
+      if (!confirm("¿Reiniciar todos los contenedores y marcas?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = initState(); render();
+    }
+
+    function renderSelector() {
+      const nav = document.getElementById("selector-contenedores");
+      const tabs = [
+        `<button class="unit-tab ${state.activeView === "summary" ? "active" : ""}" onclick="setView('summary')">Resumen</button>`
+      ];
+      state.containers.forEach((c, i) => {
+        const s = stats(c);
+        const label = c.name || `Contenedor ${i + 1}`;
+        tabs.push(`
+          <button class="unit-tab ${state.activeView === c.id ? "active" : ""}" onclick="setView(${c.id})">
+            ${label} <span class="pill-pct">${s.pct}%</span>
+          </button>
+        `);
+      });
+      nav.innerHTML = tabs.join("");
+    }
+
+    function renderSummary() {
+      document.getElementById("subtitle").textContent = `${state.containers.length} unidades en seguimiento`;
+      let total = 0, done = 0;
+      state.containers.forEach(c => { const s = stats(c); total += s.total; done += s.done; });
+      const globalPct = total ? Math.round((done / total) * 100) : 0;
+
+      const cards = state.containers.map((c, i) => {
+        const s = stats(c);
+        const ok = s.pct === 100;
+        return `
+          <div class="card" onclick="setView(${c.id})">
+            <div class="card-top">
+              <span class="card-title">${c.name || `Contenedor ${i + 1}`}</span>
+              <strong style="color:${ok ? "var(--ok)" : "var(--warn)"}">${s.pct}%</strong>
+            </div>
+            <div class="bar"><i class="${ok ? "ok" : ""}" style="width:${s.pct}%"></i></div>
+            <div class="card-sub">
+              ${s.done}/${s.total} tareas · ${ok ? "Completado" : `${s.pendingChapters} fases en naranja`}
+              ${c.note ? `<br>Nota: ${c.note}` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("app-content").innerHTML = `
+        <section class="kpi-panel">
+          <div class="kpi-head">
+            <div>
+              <h2>Avance global del pedido</h2>
+              <p style="color:var(--muted);font-size:0.88rem">${done} de ${total} subtareas completadas</p>
+            </div>
+            <div class="kpi-num ${globalPct === 100 ? "ok" : ""}">${globalPct}%</div>
+          </div>
+          <div class="bar"><i class="${globalPct === 100 ? "ok" : ""}" style="width:${globalPct}%"></i></div>
+        </section>
+        <section class="grid">${cards}</section>
+      `;
+    }
+
+    function renderDetail(c) {
+      const idx = state.containers.findIndex(x => x.id === c.id);
+      const s = stats(c);
+      const ok = s.pct === 100;
+      document.getElementById("subtitle").textContent = `Detalle de ${c.name || `Contenedor ${idx + 1}`}`;
+
+      const chaptersHtml = c.chapters.map((ch, chIdx) => {
+        const t = ch.tasks.length;
+        const d = ch.tasks.filter(x => x.done).length;
+        const pct = t ? Math.round((d / t) * 100) : 0;
+        const doneCh = t > 0 && d === t;
+        const tasksHtml = ch.tasks.map(task => `
+          <div class="task ${task.done ? "done" : ""}">
+            <label>
+              <input type="checkbox" ${task.done ? "checked" : ""} onchange="toggleTask(${c.id}, ${chIdx}, '${task.id}')" />
+              <span>${task.text}</span>
+            </label>
+          </div>
+        `).join("");
+
+        return `
+          <article class="chapter ${doneCh ? "done" : ""} ${ch.open ? "" : "collapsed"}">
+            <div class="chapter-head" onclick="toggleChapter(${c.id}, ${chIdx})">
+              <div class="chapter-title">
+                <span>${ch.open ? "▾" : "▸"}</span>
+                <span>${ch.title}</span>
+              </div>
+              <span class="badge">${doneCh ? "OK · 100%" : `Pendiente · ${pct}%`}</span>
+            </div>
+            <div class="chapter-body">
+              ${tasksHtml || `<p style="color:var(--muted);font-size:0.86rem">Sin subtareas todavía.</p>`}
+              <form class="row-form" onsubmit="addTask(event, ${c.id}, ${chIdx})">
+                <input type="text" id="task-in-${chIdx}" placeholder="Nueva subtarea..." />
+                <button type="submit" class="sm primary">+ Añadir</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("app-content").innerHTML = `
+        <section class="kpi-panel">
+          <div class="kpi-head">
+            <div>
+              <h2>${c.name || `Contenedor ${idx + 1}`}</h2>
+              <p style="color:var(--muted);font-size:0.88rem">${s.done}/${s.total} tareas completadas</p>
+            </div>
+            <div class="kpi-num ${ok ? "ok" : ""}">${s.pct}%</div>
+          </div>
+          <div class="bar"><i class="${ok ? "ok" : ""}" style="width:${s.pct}%"></i></div>
+          <div class="meta-edit">
+            <input type="text" id="meta-name" value="${c.name || ""}" placeholder="Nombre o referencia" />
+            <input type="text" id="meta-note" value="${c.note || ""}" placeholder="Nota rápida (ej. cliente, destino)" />
+            <button class="sm" onclick="updateMeta(${c.id})">Guardar ficha</button>
+          </div>
+        </section>
+        ${s.pendingChapters > 0 ? `
+          <div class="alert">
+            <strong>Aviso de fases pendientes:</strong> hay ${s.pendingChapters} capítulo(s) en naranja en esta unidad. Puedes seguir avanzando en otros, pero la app te avisará.
+          </div>
+        ` : ""}
+        ${chaptersHtml}
+        <section class="add-box">
+          <h3 style="margin-bottom:8px">+ Nuevo capítulo</h3>
+          <form class="row-form" onsubmit="addChapter(event, ${c.id})">
+            <input type="text" id="chap-in" placeholder="Ej: 10. Inspección final y carga" />
+            <button type="submit" class="primary">Añadir capítulo</button>
+          </form>
+        </section>
+      `;
+    }
+
+    function render() {
+      renderSelector();
+      if (state.activeView === "summary") return renderSummary();
+      const current = state.containers.find(x => x.id === state.activeView);
+      if (current) renderDetail(current);
+      else { state.activeView = "summary"; renderSummary(); }
+    }
+
+    render();
+  </script>
+</body>
+</html>
