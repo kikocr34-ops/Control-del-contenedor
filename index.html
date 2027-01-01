@@ -36,7 +36,7 @@
     .app { max-width: 1180px; margin: 0 auto; }
 
     .topbar {
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.92);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -45,7 +45,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 16px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
@@ -53,28 +53,35 @@
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      flex: 1 1 320px;
+      min-width: 0;
     }
 
     .brand-logo {
-      height: 68px;
+      height: 92px;
       width: auto;
-      max-width: 220px;
+      max-width: 340px;
       object-fit: contain;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 6px;
-      border: 1px solid var(--border);
+      background: transparent;
+      padding: 0;
       flex-shrink: 0;
     }
 
     @media (max-width: 600px) {
+      .topbar {
+        padding: 14px 16px;
+      }
       .brand-block {
         width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
       }
       .brand-logo {
-        height: 76px;
-        max-width: 150px;
+        height: 84px;
+        max-width: 100%;
       }
     }
 
