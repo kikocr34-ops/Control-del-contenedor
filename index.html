@@ -50,16 +50,21 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-tag {
-      display: inline-flex;
+    .brand-block {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      height: 50px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border: 1px solid var(--border);
     }
 
     .topbar h1 { font-size: 1.35rem; font-weight: 700; }
@@ -320,10 +325,17 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <div>
-        <div class="brand-tag">● Planta &amp; Contenedores</div>
-        <h1>Control de Fabricación de Contenedores</h1>
-        <p id="subtitle">Seguimiento en tiempo real</p>
+      <div class="brand-block">
+        <img
+          src="./logo.png"
+          alt="Logo de planta"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <h1>Control de Fabricación de Contenedores</h1>
+          <p id="subtitle">Seguimiento en tiempo real</p>
+        </div>
       </div>
       <div class="actions">
         <button class="primary" onclick="addContainer()">+ Contenedor</button>
