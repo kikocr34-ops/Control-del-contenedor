@@ -57,14 +57,25 @@
     }
 
     .brand-logo {
-      height: 50px;
+      height: 68px;
       width: auto;
-      max-width: 180px;
+      max-width: 220px;
       object-fit: contain;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .brand-block {
+        width: 100%;
+      }
+      .brand-logo {
+        height: 76px;
+        max-width: 150px;
+      }
     }
 
     .topbar h1 { font-size: 1.35rem; font-weight: 700; }
@@ -542,9 +553,10 @@
       ];
       state.containers.forEach((c, i) => {
         const s = stats(c);
+        const label = c.name || `Contenedor ${i + 1}`;
         tabs.push(`
           <button class="unit-tab ${state.activeView === c.id ? "active" : ""}" onclick="setView(${c.id})">
-            #${i + 1} <span class="pill-pct">${s.pct}%</span>
+            ${label} <span class="pill-pct">${s.pct}%</span>
           </button>
         `);
       });
