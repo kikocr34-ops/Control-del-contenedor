@@ -110,6 +110,7 @@
       padding: 12px;
       cursor: pointer;
     }
+    .card:hover { border-color: var(--accent); }
     .chapter {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -160,24 +161,163 @@
       <div class="badge">Solo lectura</div>
     </header>
 
-    <nav id="tabs" class="tabs"></nav>
+    <nav id="tabs" class="tabs" aria-label="Vistas"></nav>
     <main id="app"></main>
   </div>
 
   <script>
     const DEFAULT_CHAPTERS = [
-      { id: 'estructura', name: '1. Estructura', tasks: ['Montaje registro recuperador de calor.', 'Montaje registro aire acondicionado.', 'Montaje registro acometida eléctrica.', 'Montaje 10 peldaños.', 'Repasado zonas a soldar refuerzos.', 'Montaje refuerzos para railes.', 'Montaje refuerzos armario 6 puertas.', 'Montaje refuerzos mesa abatible.', 'Montaje refuerzos cajón tapa doble.', 'Montaje refuerzos armario herramientas.', 'Montaje refuerzos mazo 5kg.', 'Montaje refuerzos extintor.', 'Montaje tornillos tomas de tierra.'] },
-      { id: 'forrado-interior', name: '2. Forrado interior.', tasks: ['Forrado de techo.', 'Forrado cara trasera.', 'Forrado cara izquierda.', 'Forrado cara derecha.', 'Forrado puertas con fenólico.', 'Quitar plásticos protectores.', 'Sellado de juntas con masilla poliuretano blanca.'] },
-      { id: 'electricidad', name: '3. Electricidad.', tasks: ['Montaje de tubo corrugado.', 'Instalar cableado.', 'Montaje cajas mecanismos.', 'Montaje pantallas estancas.', 'Instalación de mecanismos estancos.', 'Instalación regleta 8 enchufes.', 'Montaje de cuadro eléctrico.', 'Montaje de acometida eléctrica.', 'Montaje tapa interior acometida eléctrica.', 'Montaje tomas de tierra suelo con contenedor.', 'Montaje picas toma de tierra.'] },
-      { id: 'suelo', name: '4. Suelo', tasks: ['Pintar con cloro caucho gris suelo.', 'Pintar con cloro caucho gris tableros realce.', 'Montar 3 railes suelo.', 'Montar tableros realce chapa damero.', 'Montar chapa damero.', 'Sellar suelo con masilla poliuretano gris.'] },
-      { id: 'pintura', name: '5. Pintura.', tasks: ['Lijado desperfectos exteriores.', 'Emplastecido y lijado desperfectos.', 'Imprimado de zonas reparadas.', 'Empapelado y preparación para pintura.', 'Pintado con esmalte poliuretano caqui mate.', 'Desempapelar.'] },
-      { id: 'climatizacion', name: '6. Climatizacion.', tasks: ['Montaje aire acondicionado y desagüe.', 'Montaje soporte y recuperador de calor.'] },
-      { id: 'mobiliario', name: '7. Mobiliario.', tasks: ['Montaje railes paredes.', 'Montaje armario 6 puertas.', 'Montaje armario herramientas.', 'Montaje mesa abatible y soportes.', 'Montaje cajón puerta doble y soportes.', 'Montaje extintor.', 'Montaje soportes picas de tierra.', 'Montaje soporte mazo.', 'Montaje soportes rampa.', 'Montaje 3 perchas.', 'Montaje soportes mangueras.', 'Montaje pomo para llave cuadradillo.'] },
-      { id: 'forrado-foam', name: '8. Forrado con foam.', tasks: ['Forrado interior armario 6 puertas.', 'Forrado interior cajón puerta doble.'] },
-      { id: 'rotulacion-matriculas', name: '9. Rotulación y matriculas.', tasks: ['Montaje vinilos límite de carga.', 'Montaje vinilos no pisar tapa cajón.', 'Montaje vinilo riesgo eléctrico cuadro.', 'Montaje vinilo tapa registro recuperador de calor.', 'Montaje vinilo tapa registro aire acondicionado.', 'Montaje vinilo tapa registro acometida eléctrica.', 'Montaje vinilo tomas de tierra.', 'Montaje vinilo desagüe aire acondicionado.', 'Montaje matricula contenedor.', 'Montaje placa del fabricante.', 'Montaje niveles.'] },
-      { id: 'limpieza-general', name: '10. Limpieza general.', tasks: ['Limpieza exterior.', 'Limpieza interior.'] },
-      { id: 'pruebas', name: '11. Pruebas.', tasks: ['Prueba instalación eléctrica.', 'Prueba aire acondicionado.', 'Prueba recuperador de calor.', 'Prueba de estanqueidad registros.'] }
+      {
+        id: 'estructura',
+        name: '1. Estructura',
+        tasks: [
+          'Montaje registro recuperador de calor.',
+          'Montaje registro aire acondicionado.',
+          'Montaje registro acometida eléctrica.',
+          'Montaje 10 peldaños.',
+          'Repasado zonas a soldar refuerzos.',
+          'Montaje refuerzos para railes.',
+          'Montaje refuerzos armario 6 puertas.',
+          'Montaje refuerzos mesa abatible.',
+          'Montaje refuerzos cajón tapa doble.',
+          'Montaje refuerzos armario herramientas.',
+          'Montaje refuerzos mazo 5kg.',
+          'Montaje refuerzos extintor.',
+          'Montaje tornillos tomas de tierra.'
+        ]
+      },
+      {
+        id: 'forrado-interior',
+        name: '2. Forrado interior.',
+        tasks: [
+          'Forrado de techo.',
+          'Forrado cara trasera.',
+          'Forrado cara izquierda.',
+          'Forrado cara derecha.',
+          'Forrado puertas con fenólico.',
+          'Quitar plásticos protectores.',
+          'Sellado de juntas con masilla poliuretano blanca.'
+        ]
+      },
+      {
+        id: 'electricidad',
+        name: '3. Electricidad.',
+        tasks: [
+          'Montaje de tubo corrugado.',
+          'Instalar cableado.',
+          'Montaje cajas mecanismos.',
+          'Montaje pantallas estancas.',
+          'Instalación de mecanismos estancos.',
+          'Instalación regleta 8 enchufes.',
+          'Montaje de cuadro eléctrico.',
+          'Montaje de acometida eléctrica.',
+          'Montaje tapa interior acometida eléctrica.',
+          'Montaje tomas de tierra suelo con contenedor.',
+          'Montaje picas toma de tierra.'
+        ]
+      },
+      {
+        id: 'suelo',
+        name: '4. Suelo',
+        tasks: [
+          'Pintar con cloro caucho gris suelo.',
+          'Pintar con cloro caucho gris tableros realce.',
+          'Montar 3 railes suelo.',
+          'Montar tableros realce chapa damero.',
+          'Montar chapa damero.',
+          'Sellar suelo con masilla poliuretano gris.'
+        ]
+      },
+      {
+        id: 'pintura',
+        name: '5. Pintura.',
+        tasks: [
+          'Lijado desperfectos exteriores.',
+          'Emplastecido y lijado desperfectos.',
+          'Imprimado de zonas reparadas.',
+          'Empapelado y preparación para pintura.',
+          'Pintado con esmalte poliuretano caqui mate.',
+          'Desempapelar.'
+        ]
+      },
+      {
+        id: 'climatizacion',
+        name: '6. Climatizacion.',
+        tasks: [
+          'Montaje aire acondicionado y desagüe.',
+          'Montaje soporte y recuperador de calor.'
+        ]
+      },
+      {
+        id: 'mobiliario',
+        name: '7. Mobiliario.',
+        tasks: [
+          'Montaje railes paredes.',
+          'Montaje armario 6 puertas.',
+          'Montaje armario herramientas.',
+          'Montaje mesa abatible y soportes.',
+          'Montaje cajón puerta doble y soportes.',
+          'Montaje extintor.',
+          'Montaje soportes picas de tierra.',
+          'Montaje soporte mazo.',
+          'Montaje soportes rampa.',
+          'Montaje 3 perchas.',
+          'Montaje soportes mangueras.',
+          'Montaje pomo para llave cuadradillo.'
+        ]
+      },
+      {
+        id: 'forrado-foam',
+        name: '8. Forrado con foam.',
+        tasks: [
+          'Forrado interior armario 6 puertas.',
+          'Forrado interior cajón puerta doble.'
+        ]
+      },
+      {
+        id: 'rotulacion-matriculas',
+        name: '9. Rotulación y matriculas.',
+        tasks: [
+          'Montaje vinilos límite de carga.',
+          'Montaje vinilos no pisar tapa cajón.',
+          'Montaje vinilo riesgo eléctrico cuadro.',
+          'Montaje vinilo tapa registro recuperador de calor.',
+          'Montaje vinilo tapa registro aire acondicionado.',
+          'Montaje vinilo tapa registro acometida eléctrica.',
+          'Montaje vinilo tomas de tierra.',
+          'Montaje vinilo desagüe aire acondicionado.',
+          'Montaje matricula contenedor.',
+          'Montaje placa del fabricante.',
+          'Montaje niveles.'
+        ]
+      },
+      {
+        id: 'limpieza-general',
+        name: '10. Limpieza general.',
+        tasks: [
+          'Limpieza exterior.',
+          'Limpieza interior.'
+        ]
+      },
+      {
+        id: 'pruebas',
+        name: '11. Pruebas.',
+        tasks: [
+          'Prueba instalación eléctrica.',
+          'Prueba aire acondicionado.',
+          'Prueba recuperador de calor.',
+          'Prueba de estanqueidad registros.'
+        ]
+      }
     ];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function buildFallbackState() {
       return {
@@ -190,7 +330,11 @@
             id: ch.id,
             name: ch.name,
             open: ch.id === 'estructura',
-            tasks: ch.tasks.map((title, tIdx) => ({ id: `${ch.id}-${tIdx}`, title, done: false }))
+            tasks: ch.tasks.map((title, tIdx) => ({
+              id: `${ch.id}-${tIdx}`,
+              title,
+              done: false
+            }))
           }))
         }))
       };
@@ -199,7 +343,8 @@
     let state = buildFallbackState();
 
     function getStats(container) {
-      let total = 0, done = 0;
+      let total = 0;
+      let done = 0;
       for (const ch of container.chapters || []) {
         for (const t of ch.tasks || []) {
           total += 1;
@@ -218,9 +363,13 @@
           label: `${c.name || `Contenedor ${idx + 1}`} ${getStats(c).pct}%`
         }))
       ];
+
       tabs.innerHTML = items.map((item) => `
-        <button type="button" class="tab ${state.activeView === item.id ? 'active' : ''}" data-view="${item.id}">${item.label}</button>
+        <button type="button" class="tab ${state.activeView === item.id ? 'active' : ''}" data-view="${escapeHtml(item.id)}">
+          ${escapeHtml(item.label)}
+        </button>
       `).join('');
+
       tabs.querySelectorAll('.tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.activeView = btn.dataset.view;
@@ -232,21 +381,24 @@
     function render() {
       renderTabs();
       const current = state.containers.find((c) => c.id === state.activeView);
+
       if (state.activeView === 'resumen' || !current) {
-        let total = 0, done = 0;
+        let total = 0;
+        let done = 0;
         const cards = state.containers.map((c, idx) => {
           const s = getStats(c);
           total += s.total;
           done += s.done;
           return `
-            <div class="card" data-open="${c.id}">
-              <strong>${c.name || `Contenedor ${idx + 1}`}</strong>
+            <div class="card" data-open="${escapeHtml(c.id)}">
+              <strong>${escapeHtml(c.name || `Contenedor ${idx + 1}`)}</strong>
               <div class="sub">${s.done} / ${s.total} subtareas · ${s.pct}%</div>
               <div class="bar"><div style="width:${s.pct}%"></div></div>
             </div>
           `;
         }).join('');
         const pct = total ? Math.round((done / total) * 100) : 0;
+
         document.getElementById('app').innerHTML = `
           <section class="summary">
             <div><strong>Avance global del pedido</strong> · ${done} de ${total} subtareas completadas (${pct}%)</div>
@@ -254,6 +406,7 @@
             <div class="grid">${cards}</div>
           </section>
         `;
+
         document.querySelectorAll('[data-open]').forEach((card) => {
           card.addEventListener('click', () => {
             state.activeView = card.dataset.open;
@@ -264,19 +417,21 @@
       }
 
       const s = getStats(current);
-      const chaptersHtml = current.chapters.map((ch, cIdx) => {
-        const chDone = ch.tasks.filter((t) => t.done).length;
-        const tasksHtml = ch.tasks.map((t) => `
+      const chaptersHtml = (current.chapters || []).map((ch, cIdx) => {
+        const tasks = ch.tasks || [];
+        const chDone = tasks.filter((t) => t.done).length;
+        const tasksHtml = tasks.map((t) => `
           <div class="task">
             <span>${t.done ? '☑' : '☐'}</span>
-            <span class="${t.done ? 'done' : ''}">${t.title}</span>
+            <span class="${t.done ? 'done' : ''}">${escapeHtml(t.title)}</span>
           </div>
         `).join('');
+
         return `
           <section class="chapter">
             <div class="chapter-head" data-toggle="${cIdx}">
-              <span>${ch.name}</span>
-              <span class="sub">${chDone} / ${ch.tasks.length}</span>
+              <span>${ch.open ? '▾' : '▸'} ${escapeHtml(ch.name)}</span>
+              <span class="sub">${chDone} / ${tasks.length}</span>
             </div>
             ${ch.open ? `<div class="tasks">${tasksHtml}</div>` : ''}
           </section>
@@ -285,9 +440,9 @@
 
       document.getElementById('app').innerHTML = `
         <section class="summary">
-          <div><strong>${current.name}</strong> · ${s.done} / ${s.total} subtareas (${s.pct}%)</div>
+          <div><strong>${escapeHtml(current.name)}</strong> · ${s.done} / ${s.total} subtareas (${s.pct}%)</div>
           <div class="bar"><div style="width:${s.pct}%"></div></div>
-          ${current.notes ? `<div class="notes">${current.notes}</div>` : ''}
+          ${current.notes ? `<div class="notes">${escapeHtml(current.notes)}</div>` : ''}
         </section>
         ${chaptersHtml}
       `;
@@ -307,18 +462,21 @@
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data.containers) && data.containers.length) {
-            state = { activeView: data.activeView || 'resumen', containers: data.containers };
+            state = {
+              activeView: data.activeView || 'resumen',
+              containers: data.containers
+            };
           }
         }
       } catch {
-        // Mantiene respaldo
+        // Mantiene respaldo de 11 capítulos / 76 subtareas
       }
       render();
     }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        navigator.serviceWorker.register('./service-worker.js?v=3').catch(() => {});
       });
     }
 
