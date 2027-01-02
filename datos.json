@@ -1,165 +1,464 @@
 {
-  "activeView": 1,
+  "activeView": "contenedor-1-mye86a3p",
   "containers": [
     {
-      "id": 1,
+      "id": "contenedor-1-mye86a3p",
       "name": "Contenedor 1",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
-          "open": false,
+          "id": "estructura",
+          "name": "1. Estructura",
+          "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
+              "done": true
+            },
+            {
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": true
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": true
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": true
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": true
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": true
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": true
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": true
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": false,
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
+          "open": true,
           "tasks": [
             {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
+              "done": true
+            },
+            {
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": true
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
               "done": false
             },
             {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
               "done": false
             },
             {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -167,164 +466,463 @@
       ]
     },
     {
-      "id": 2,
+      "id": "contenedor-2-mye86a3p",
       "name": "Contenedor 2",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -332,164 +930,463 @@
       ]
     },
     {
-      "id": 3,
+      "id": "contenedor-3-mye86a3q",
       "name": "Contenedor 3",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -497,164 +1394,463 @@
       ]
     },
     {
-      "id": 4,
+      "id": "contenedor-4-mye86a3q",
       "name": "Contenedor 4",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -662,164 +1858,463 @@
       ]
     },
     {
-      "id": 5,
+      "id": "contenedor-5-mye86a3q",
       "name": "Contenedor 5",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -827,164 +2322,463 @@
       ]
     },
     {
-      "id": 6,
+      "id": "contenedor-6-mye86a3q",
       "name": "Contenedor 6",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
@@ -992,164 +2786,463 @@
       ]
     },
     {
-      "id": 7,
+      "id": "contenedor-7-mye86a3q",
       "name": "Contenedor 7",
-      "note": "",
+      "notes": "",
       "chapters": [
         {
-          "id": "c1",
-          "title": "1. Estructura",
+          "id": "estructura",
+          "name": "1. Estructura",
           "open": true,
           "tasks": [
             {
-              "id": "t1",
-              "text": "Preparación, cortes y refuerzos estructurales",
+              "id": "estructura-0",
+              "title": "Montaje registro recuperador de calor.",
               "done": false
             },
             {
-              "id": "t2",
-              "text": "Soldadura y revisión dimensional",
+              "id": "estructura-1",
+              "title": "Montaje registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "estructura-2",
+              "title": "Montaje registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "estructura-3",
+              "title": "Montaje 10 peldaños.",
+              "done": false
+            },
+            {
+              "id": "estructura-4",
+              "title": "Repasado zonas a soldar refuerzos.",
+              "done": false
+            },
+            {
+              "id": "estructura-5",
+              "title": "Montaje refuerzos para railes.",
+              "done": false
+            },
+            {
+              "id": "estructura-6",
+              "title": "Montaje refuerzos armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "estructura-7",
+              "title": "Montaje refuerzos mesa abatible.",
+              "done": false
+            },
+            {
+              "id": "estructura-8",
+              "title": "Montaje refuerzos cajón tapa doble.",
+              "done": false
+            },
+            {
+              "id": "estructura-9",
+              "title": "Montaje refuerzos armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "estructura-10",
+              "title": "Montaje refuerzos mazo 5kg.",
+              "done": false
+            },
+            {
+              "id": "estructura-11",
+              "title": "Montaje refuerzos extintor.",
+              "done": false
+            },
+            {
+              "id": "estructura-12",
+              "title": "Montaje tornillos tomas de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c2",
-          "title": "2. Forrado interior",
-          "open": true,
-          "tasks": [
-            {
-              "id": "t3",
-              "text": "Aislamiento térmico/acústico",
-              "done": false
-            },
-            {
-              "id": "t4",
-              "text": "Montaje de paneles interiores",
-              "done": false
-            },
-            {
-              "id": "t5",
-              "text": "Sellado con masilla de poliuretano blanca",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "c3",
-          "title": "3. Electricidad",
+          "id": "forrado-interior",
+          "name": "2. Forrado interior.",
           "open": false,
           "tasks": [
             {
-              "id": "t6",
-              "text": "Tendido de líneas y canalizaciones",
+              "id": "forrado-interior-0",
+              "title": "Forrado de techo.",
               "done": false
             },
             {
-              "id": "t7",
-              "text": "Cuadro, protecciones e iluminación",
+              "id": "forrado-interior-1",
+              "title": "Forrado cara trasera.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-2",
+              "title": "Forrado cara izquierda.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-3",
+              "title": "Forrado cara derecha.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-4",
+              "title": "Forrado puertas con fenólico.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-5",
+              "title": "Quitar plásticos protectores.",
+              "done": false
+            },
+            {
+              "id": "forrado-interior-6",
+              "title": "Sellado de juntas con masilla poliuretano blanca.",
               "done": false
             }
           ]
         },
         {
-          "id": "c4",
-          "title": "4. Suelo",
+          "id": "electricidad",
+          "name": "3. Electricidad.",
           "open": false,
           "tasks": [
             {
-              "id": "t8",
-              "text": "Nivelación y base",
+              "id": "electricidad-0",
+              "title": "Montaje de tubo corrugado.",
               "done": false
             },
             {
-              "id": "t9",
-              "text": "Colocación y remates perimetrales",
+              "id": "electricidad-1",
+              "title": "Instalar cableado.",
+              "done": false
+            },
+            {
+              "id": "electricidad-2",
+              "title": "Montaje cajas mecanismos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-3",
+              "title": "Montaje pantallas estancas.",
+              "done": false
+            },
+            {
+              "id": "electricidad-4",
+              "title": "Instalación de mecanismos estancos.",
+              "done": false
+            },
+            {
+              "id": "electricidad-5",
+              "title": "Instalación regleta 8 enchufes.",
+              "done": false
+            },
+            {
+              "id": "electricidad-6",
+              "title": "Montaje de cuadro eléctrico.",
+              "done": false
+            },
+            {
+              "id": "electricidad-7",
+              "title": "Montaje de acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-8",
+              "title": "Montaje tapa interior acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "electricidad-9",
+              "title": "Montaje tomas de tierra suelo con contenedor.",
+              "done": false
+            },
+            {
+              "id": "electricidad-10",
+              "title": "Montaje picas toma de tierra.",
               "done": false
             }
           ]
         },
         {
-          "id": "c5",
-          "title": "5. Pintura",
+          "id": "suelo",
+          "name": "4. Suelo",
           "open": false,
           "tasks": [
             {
-              "id": "t10",
-              "text": "Preparación e imprimación",
+              "id": "suelo-0",
+              "title": "Pintar con cloro caucho gris suelo.",
               "done": false
             },
             {
-              "id": "t11",
-              "text": "Acabado exterior e interior",
+              "id": "suelo-1",
+              "title": "Pintar con cloro caucho gris tableros realce.",
+              "done": false
+            },
+            {
+              "id": "suelo-2",
+              "title": "Montar 3 railes suelo.",
+              "done": false
+            },
+            {
+              "id": "suelo-3",
+              "title": "Montar tableros realce chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-4",
+              "title": "Montar chapa damero.",
+              "done": false
+            },
+            {
+              "id": "suelo-5",
+              "title": "Sellar suelo con masilla poliuretano gris.",
               "done": false
             }
           ]
         },
         {
-          "id": "c6",
-          "title": "6. Equipamiento y mobiliario",
+          "id": "pintura",
+          "name": "5. Pintura.",
           "open": false,
           "tasks": [
             {
-              "id": "t12",
-              "text": "Equipamiento técnico",
+              "id": "pintura-0",
+              "title": "Lijado desperfectos exteriores.",
               "done": false
             },
             {
-              "id": "t13",
-              "text": "Mobiliario y anclajes",
+              "id": "pintura-1",
+              "title": "Emplastecido y lijado desperfectos.",
+              "done": false
+            },
+            {
+              "id": "pintura-2",
+              "title": "Imprimado de zonas reparadas.",
+              "done": false
+            },
+            {
+              "id": "pintura-3",
+              "title": "Empapelado y preparación para pintura.",
+              "done": false
+            },
+            {
+              "id": "pintura-4",
+              "title": "Pintado con esmalte poliuretano caqui mate.",
+              "done": false
+            },
+            {
+              "id": "pintura-5",
+              "title": "Desempapelar.",
               "done": false
             }
           ]
         },
         {
-          "id": "c7",
-          "title": "7. Vinilos",
+          "id": "climatizacion",
+          "name": "6. Climatizacion.",
           "open": false,
           "tasks": [
             {
-              "id": "t14",
-              "text": "Rotulación y vinilos",
+              "id": "climatizacion-0",
+              "title": "Montaje aire acondicionado y desagüe.",
+              "done": false
+            },
+            {
+              "id": "climatizacion-1",
+              "title": "Montaje soporte y recuperador de calor.",
               "done": false
             }
           ]
         },
         {
-          "id": "c8",
-          "title": "8. Limpieza general",
+          "id": "mobiliario",
+          "name": "7. Mobiliario.",
           "open": false,
           "tasks": [
             {
-              "id": "t15",
-              "text": "Limpieza integral de entrega",
+              "id": "mobiliario-0",
+              "title": "Montaje railes paredes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-1",
+              "title": "Montaje armario 6 puertas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-2",
+              "title": "Montaje armario herramientas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-3",
+              "title": "Montaje mesa abatible y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-4",
+              "title": "Montaje cajón puerta doble y soportes.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-5",
+              "title": "Montaje extintor.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-6",
+              "title": "Montaje soportes picas de tierra.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-7",
+              "title": "Montaje soporte mazo.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-8",
+              "title": "Montaje soportes rampa.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-9",
+              "title": "Montaje 3 perchas.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-10",
+              "title": "Montaje soportes mangueras.",
+              "done": false
+            },
+            {
+              "id": "mobiliario-11",
+              "title": "Montaje pomo para llave cuadradillo.",
               "done": false
             }
           ]
         },
         {
-          "id": "c9",
-          "title": "9. Pruebas",
+          "id": "forrado-foam",
+          "name": "8. Forrado con foam.",
           "open": false,
           "tasks": [
             {
-              "id": "t16",
-              "text": "Prueba eléctrica",
+              "id": "forrado-foam-0",
+              "title": "Forrado interior armario 6 puertas.",
               "done": false
             },
             {
-              "id": "t17",
-              "text": "Prueba de aire acondicionado",
+              "id": "forrado-foam-1",
+              "title": "Forrado interior cajón puerta doble.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "rotulacion-matriculas",
+          "name": "9. Rotulación y matriculas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "rotulacion-matriculas-0",
+              "title": "Montaje vinilos límite de carga.",
               "done": false
             },
             {
-              "id": "t18",
-              "text": "Prueba de ventilación mecánica",
+              "id": "rotulacion-matriculas-1",
+              "title": "Montaje vinilos no pisar tapa cajón.",
               "done": false
             },
             {
-              "id": "t19",
-              "text": "Prueba de estanqueidad",
+              "id": "rotulacion-matriculas-2",
+              "title": "Montaje vinilo riesgo eléctrico cuadro.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-3",
+              "title": "Montaje vinilo tapa registro recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-4",
+              "title": "Montaje vinilo tapa registro aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-5",
+              "title": "Montaje vinilo tapa registro acometida eléctrica.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-6",
+              "title": "Montaje vinilo tomas de tierra.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-7",
+              "title": "Montaje vinilo desagüe aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-8",
+              "title": "Montaje matricula contenedor.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-9",
+              "title": "Montaje placa del fabricante.",
+              "done": false
+            },
+            {
+              "id": "rotulacion-matriculas-10",
+              "title": "Montaje niveles.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "limpieza-general",
+          "name": "10. Limpieza general.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "limpieza-general-0",
+              "title": "Limpieza exterior.",
+              "done": false
+            },
+            {
+              "id": "limpieza-general-1",
+              "title": "Limpieza interior.",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pruebas",
+          "name": "11. Pruebas.",
+          "open": false,
+          "tasks": [
+            {
+              "id": "pruebas-0",
+              "title": "Prueba instalación eléctrica.",
+              "done": false
+            },
+            {
+              "id": "pruebas-1",
+              "title": "Prueba aire acondicionado.",
+              "done": false
+            },
+            {
+              "id": "pruebas-2",
+              "title": "Prueba recuperador de calor.",
+              "done": false
+            },
+            {
+              "id": "pruebas-3",
+              "title": "Prueba de estanqueidad registros.",
               "done": false
             }
           ]
