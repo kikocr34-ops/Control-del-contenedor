@@ -3,387 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1120" />
-  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1020" />
   <title>Control de Fabricación · Consulta</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg: #0b1020;
+      --panel: #12192e;
+      --panel-2: #18223d;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --border: #273459;
       --accent: #38bdf8;
-      --accent-2: #0284c7;
       --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
-      --warn: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --radius: 12px;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      min-height: 100vh;
-      padding: 18px;
       line-height: 1.45;
     }
-
-    .app { max-width: 1180px; margin: 0 auto; }
-
-    .topbar {
-      background: rgba(17, 24, 39, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 22px;
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    header {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
     }
-
-    .brand-block {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex: 1 1 320px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      height: 92px;
-      width: auto;
-      max-width: 340px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 48px;
+      height: 48px;
       object-fit: contain;
       border-radius: 10px;
-      background: transparent;
-      flex-shrink: 0;
+      background: #090d1a;
+      padding: 4px;
     }
-
-    @media (max-width: 600px) {
-      .topbar { padding: 14px 16px; }
-      .brand-block { width: 100%; flex-direction: column; align-items: flex-start; gap: 10px; }
-      .brand-logo { height: 84px; max-width: 100%; }
-    }
-
-    .topbar h1 { font-size: 1.35rem; font-weight: 700; }
-    .topbar p { color: var(--muted); font-size: 0.88rem; }
-
-    .ro-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    .badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(2, 132, 199, 0.16);
-      color: #bae6fd;
       font-size: 0.82rem;
       font-weight: 700;
     }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      border-radius: 9px;
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      background: var(--panel);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      font-weight: 600;
-      font-size: 0.86rem;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    button:hover { border-color: var(--accent); }
-
-    #selector-contenedores {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .unit-tab { display: inline-flex; align-items: center; gap: 8px; }
-    .unit-tab.active {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      border-color: var(--accent);
-    }
-
-    .pill-pct {
-      font-size: 0.74rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--accent);
-    }
-    .unit-tab.active .pill-pct { background: rgba(0, 0, 0, 0.28); color: #fff; }
-
-    .kpi-panel, .chapter, .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .kpi-panel { padding: 18px 20px; margin-bottom: 18px; }
-    .kpi-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-    .kpi-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
-    .kpi-num.ok { color: var(--ok); }
-
-    .bar { height: 11px; background: #0b1120; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
-    .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--warn), var(--accent)); }
-    .bar > i.ok { background: linear-gradient(90deg, #16a34a, var(--ok)); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; }
-    .card { padding: 16px; cursor: pointer; }
-    .card:hover { border-color: var(--accent); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .card-title { font-weight: 700; font-size: 1.02rem; }
-    .card-sub { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
-
-    .alert {
-      background: var(--warn-bg);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      border-left: 5px solid var(--warn);
-      color: #fde68a;
-      padding: 13px 16px;
+      color: var(--muted);
+      padding: 8px 12px;
       border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
-
-    .chapter { border-left: 5px solid var(--warn); margin-bottom: 12px; overflow: hidden; }
-    .chapter.done { border-left-color: var(--ok); }
+    .tab.active {
+      background: var(--panel-2);
+      color: var(--text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .summary {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: #090d1a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .chapter {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
     .chapter-head {
-      padding: 14px 16px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: rgba(30, 41, 59, 0.55);
+      padding: 12px 14px;
+      background: var(--panel-2);
       cursor: pointer;
-    }
-    .chapter-title { font-weight: 700; display: flex; align-items: center; gap: 10px; }
-
-    .badge {
-      font-size: 0.74rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
     }
-    .chapter.done .badge { background: var(--ok-bg); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
-
-    .chapter-body { padding: 10px 16px 14px; border-top: 1px solid var(--border); }
-    .chapter.collapsed .chapter-body { display: none; }
-
-    .task { display: flex; align-items: center; gap: 11px; padding: 9px 4px; border-bottom: 1px solid rgba(51, 65, 85, 0.55); font-size: 0.93rem; }
-    .task:last-child { border-bottom: none; }
-    .task.done span { text-decoration: line-through; color: var(--muted); }
-    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); flex-shrink: 0; }
-    .task.done .status-dot { background: var(--ok); }
+    .tasks { padding: 10px 14px 14px; }
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .task:last-child { border-bottom: 0; }
+    .done { text-decoration: line-through; color: var(--muted); }
+    .notes {
+      margin-top: 10px;
+      padding: 10px;
+      background: #090d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand-block">
-        <img src="./logo.png" alt="Logo de planta" class="brand-logo" onerror="this.style.display='none'" />
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="./logo.png" alt="Logo" />
         <div>
           <h1>Control de Fabricación de Contenedores</h1>
-          <p id="subtitle">Cargando datos...</p>
+          <div class="sub">Vista de consulta · Datos sincronizados desde datos.json</div>
         </div>
       </div>
-      <div class="ro-pill">Solo lectura</div>
+      <div class="badge">Solo lectura</div>
     </header>
 
-    <nav id="selector-contenedores"></nav>
-    <main id="app-content"></main>
+    <nav id="tabs" class="tabs"></nav>
+    <main id="app"></main>
   </div>
 
   <script>
-    const STORAGE_KEY = "contenedores_fabricacion_pro_v1";
-    let state = { activeView: "summary", containers: [] };
+    const DEFAULT_CHAPTERS = [
+      { id: 'estructura', name: '1. Estructura', tasks: ['Montaje registro recuperador de calor.', 'Montaje registro aire acondicionado.', 'Montaje registro acometida eléctrica.', 'Montaje 10 peldaños.', 'Repasado zonas a soldar refuerzos.', 'Montaje refuerzos para railes.', 'Montaje refuerzos armario 6 puertas.', 'Montaje refuerzos mesa abatible.', 'Montaje refuerzos cajón tapa doble.', 'Montaje refuerzos armario herramientas.', 'Montaje refuerzos mazo 5kg.', 'Montaje refuerzos extintor.', 'Montaje tornillos tomas de tierra.'] },
+      { id: 'forrado-interior', name: '2. Forrado interior.', tasks: ['Forrado de techo.', 'Forrado cara trasera.', 'Forrado cara izquierda.', 'Forrado cara derecha.', 'Forrado puertas con fenólico.', 'Quitar plásticos protectores.', 'Sellado de juntas con masilla poliuretano blanca.'] },
+      { id: 'electricidad', name: '3. Electricidad.', tasks: ['Montaje de tubo corrugado.', 'Instalar cableado.', 'Montaje cajas mecanismos.', 'Montaje pantallas estancas.', 'Instalación de mecanismos estancos.', 'Instalación regleta 8 enchufes.', 'Montaje de cuadro eléctrico.', 'Montaje de acometida eléctrica.', 'Montaje tapa interior acometida eléctrica.', 'Montaje tomas de tierra suelo con contenedor.', 'Montaje picas toma de tierra.'] },
+      { id: 'suelo', name: '4. Suelo', tasks: ['Pintar con cloro caucho gris suelo.', 'Pintar con cloro caucho gris tableros realce.', 'Montar 3 railes suelo.', 'Montar tableros realce chapa damero.', 'Montar chapa damero.', 'Sellar suelo con masilla poliuretano gris.'] },
+      { id: 'pintura', name: '5. Pintura.', tasks: ['Lijado desperfectos exteriores.', 'Emplastecido y lijado desperfectos.', 'Imprimado de zonas reparadas.', 'Empapelado y preparación para pintura.', 'Pintado con esmalte poliuretano caqui mate.', 'Desempapelar.'] },
+      { id: 'climatizacion', name: '6. Climatizacion.', tasks: ['Montaje aire acondicionado y desagüe.', 'Montaje soporte y recuperador de calor.'] },
+      { id: 'mobiliario', name: '7. Mobiliario.', tasks: ['Montaje railes paredes.', 'Montaje armario 6 puertas.', 'Montaje armario herramientas.', 'Montaje mesa abatible y soportes.', 'Montaje cajón puerta doble y soportes.', 'Montaje extintor.', 'Montaje soportes picas de tierra.', 'Montaje soporte mazo.', 'Montaje soportes rampa.', 'Montaje 3 perchas.', 'Montaje soportes mangueras.', 'Montaje pomo para llave cuadradillo.'] },
+      { id: 'forrado-foam', name: '8. Forrado con foam.', tasks: ['Forrado interior armario 6 puertas.', 'Forrado interior cajón puerta doble.'] },
+      { id: 'rotulacion-matriculas', name: '9. Rotulación y matriculas.', tasks: ['Montaje vinilos límite de carga.', 'Montaje vinilos no pisar tapa cajón.', 'Montaje vinilo riesgo eléctrico cuadro.', 'Montaje vinilo tapa registro recuperador de calor.', 'Montaje vinilo tapa registro aire acondicionado.', 'Montaje vinilo tapa registro acometida eléctrica.', 'Montaje vinilo tomas de tierra.', 'Montaje vinilo desagüe aire acondicionado.', 'Montaje matricula contenedor.', 'Montaje placa del fabricante.', 'Montaje niveles.'] },
+      { id: 'limpieza-general', name: '10. Limpieza general.', tasks: ['Limpieza exterior.', 'Limpieza interior.'] },
+      { id: 'pruebas', name: '11. Pruebas.', tasks: ['Prueba instalación eléctrica.', 'Prueba aire acondicionado.', 'Prueba recuperador de calor.', 'Prueba de estanqueidad registros.'] }
+    ];
 
-    function stats(container) {
-      let total = 0, done = 0, pendingChapters = 0;
-      container.chapters.forEach(ch => {
-        const t = ch.tasks.length;
-        const d = ch.tasks.filter(x => x.done).length;
-        total += t;
-        done += d;
-        if (t === 0 || d < t) pendingChapters++;
-      });
-      return { total, done, pendingChapters, pct: total ? Math.round((done / total) * 100) : 0 };
+    function buildFallbackState() {
+      return {
+        activeView: 'resumen',
+        containers: Array.from({ length: 7 }, (_, i) => ({
+          id: `contenedor-${i + 1}`,
+          name: `Contenedor ${i + 1}`,
+          notes: '',
+          chapters: DEFAULT_CHAPTERS.map((ch) => ({
+            id: ch.id,
+            name: ch.name,
+            open: ch.id === 'estructura',
+            tasks: ch.tasks.map((title, tIdx) => ({ id: `${ch.id}-${tIdx}`, title, done: false }))
+          }))
+        }))
+      };
     }
 
-    function setView(v) { state.activeView = v; render(); }
+    let state = buildFallbackState();
 
-    function toggleChapter(cId, chIdx) {
-      const c = state.containers.find(x => x.id === cId);
-      if (!c) return;
-      c.chapters[chIdx].open = !c.chapters[chIdx].open;
-      render();
-    }
-
-    function renderSelector() {
-      const nav = document.getElementById("selector-contenedores");
-      const tabs = [
-        `<button class="unit-tab ${state.activeView === "summary" ? "active" : ""}" onclick="setView('summary')">Resumen</button>`
-      ];
-      state.containers.forEach((c, i) => {
-        const s = stats(c);
-        const label = c.name || `Contenedor ${i + 1}`;
-        tabs.push(`
-          <button class="unit-tab ${state.activeView === c.id ? "active" : ""}" onclick="setView(${c.id})">
-            ${label} <span class="pill-pct">${s.pct}%</span>
-          </button>
-        `);
-      });
-      nav.innerHTML = tabs.join("");
-    }
-
-    function renderSummary() {
-      document.getElementById("subtitle").textContent = `${state.containers.length} unidades · Vista de consulta`;
+    function getStats(container) {
       let total = 0, done = 0;
-      state.containers.forEach(c => { const s = stats(c); total += s.total; done += s.done; });
-      const globalPct = total ? Math.round((done / total) * 100) : 0;
-
-      const cards = state.containers.map((c, i) => {
-        const s = stats(c);
-        const ok = s.pct === 100;
-        return `
-          <div class="card" onclick="setView(${c.id})">
-            <div class="card-top">
-              <span class="card-title">${c.name || `Contenedor ${i + 1}`}</span>
-              <strong style="color:${ok ? "var(--ok)" : "var(--warn)"}">${s.pct}%</strong>
-            </div>
-            <div class="bar"><i class="${ok ? "ok" : ""}" style="width:${s.pct}%"></i></div>
-            <div class="card-sub">
-              ${s.done}/${s.total} tareas · ${ok ? "Completado" : `${s.pendingChapters} fases en naranja`}
-              ${c.note ? `<br>Nota: ${c.note}` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("app-content").innerHTML = `
-        <section class="kpi-panel">
-          <div class="kpi-head">
-            <div>
-              <h2>Avance global del pedido</h2>
-              <p style="color:var(--muted);font-size:0.88rem">${done} de ${total} subtareas completadas</p>
-            </div>
-            <div class="kpi-num ${globalPct === 100 ? "ok" : ""}">${globalPct}%</div>
-          </div>
-          <div class="bar"><i class="${globalPct === 100 ? "ok" : ""}" style="width:${globalPct}%"></i></div>
-        </section>
-        <section class="grid">${cards}</section>
-      `;
+      for (const ch of container.chapters || []) {
+        for (const t of ch.tasks || []) {
+          total += 1;
+          if (t.done) done += 1;
+        }
+      }
+      return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
     }
 
-    function renderDetail(c) {
-      const idx = state.containers.findIndex(x => x.id === c.id);
-      const s = stats(c);
-      const ok = s.pct === 100;
-      document.getElementById("subtitle").textContent = `Consulta de ${c.name || `Contenedor ${idx + 1}`}`;
-
-      const chaptersHtml = c.chapters.map((ch, chIdx) => {
-        const t = ch.tasks.length;
-        const d = ch.tasks.filter(x => x.done).length;
-        const pct = t ? Math.round((d / t) * 100) : 0;
-        const doneCh = t > 0 && d === t;
-        const tasksHtml = ch.tasks.map(task => `
-          <div class="task ${task.done ? "done" : ""}">
-            <span class="status-dot"></span>
-            <span>${task.text}</span>
-          </div>
-        `).join("");
-
-        return `
-          <article class="chapter ${doneCh ? "done" : ""} ${ch.open ? "" : "collapsed"}">
-            <div class="chapter-head" onclick="toggleChapter(${c.id}, ${chIdx})">
-              <div class="chapter-title">
-                <span>${ch.open ? "▾" : "▸"}</span>
-                <span>${ch.title}</span>
-              </div>
-              <span class="badge">${doneCh ? "OK · 100%" : `Pendiente · ${pct}%`}</span>
-            </div>
-            <div class="chapter-body">
-              ${tasksHtml || `<p style="color:var(--muted);font-size:0.86rem">Sin subtareas.</p>`}
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      document.getElementById("app-content").innerHTML = `
-        <section class="kpi-panel">
-          <div class="kpi-head">
-            <div>
-              <h2>${c.name || `Contenedor ${idx + 1}`}</h2>
-              <p style="color:var(--muted);font-size:0.88rem">${s.done}/${s.total} tareas completadas${c.note ? ` · ${c.note}` : ""}</p>
-            </div>
-            <div class="kpi-num ${ok ? "ok" : ""}">${s.pct}%</div>
-          </div>
-          <div class="bar"><i class="${ok ? "ok" : ""}" style="width:${s.pct}%"></i></div>
-        </section>
-        ${s.pendingChapters > 0 ? `
-          <div class="alert">
-            <strong>Aviso de fases pendientes:</strong> hay ${s.pendingChapters} capítulo(s) en naranja en esta unidad.
-          </div>
-        ` : ""}
-        ${chaptersHtml}
-      `;
+    function renderTabs() {
+      const tabs = document.getElementById('tabs');
+      const items = [
+        { id: 'resumen', label: 'Resumen' },
+        ...state.containers.map((c, idx) => ({
+          id: c.id,
+          label: `${c.name || `Contenedor ${idx + 1}`} ${getStats(c).pct}%`
+        }))
+      ];
+      tabs.innerHTML = items.map((item) => `
+        <button type="button" class="tab ${state.activeView === item.id ? 'active' : ''}" data-view="${item.id}">${item.label}</button>
+      `).join('');
+      tabs.querySelectorAll('.tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeView = btn.dataset.view;
+          render();
+        });
+      });
     }
 
     function render() {
-      renderSelector();
-      if (state.activeView === "summary") return renderSummary();
-      const current = state.containers.find(x => x.id === state.activeView);
-      if (current) renderDetail(current);
-      else { state.activeView = "summary"; renderSummary(); }
-    }
+      renderTabs();
+      const current = state.containers.find((c) => c.id === state.activeView);
+      if (state.activeView === 'resumen' || !current) {
+        let total = 0, done = 0;
+        const cards = state.containers.map((c, idx) => {
+          const s = getStats(c);
+          total += s.total;
+          done += s.done;
+          return `
+            <div class="card" data-open="${c.id}">
+              <strong>${c.name || `Contenedor ${idx + 1}`}</strong>
+              <div class="sub">${s.done} / ${s.total} subtareas · ${s.pct}%</div>
+              <div class="bar"><div style="width:${s.pct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('app').innerHTML = `
+          <section class="summary">
+            <div><strong>Avance global del pedido</strong> · ${done} de ${total} subtareas completadas (${pct}%)</div>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+            <div class="grid">${cards}</div>
+          </section>
+        `;
+        document.querySelectorAll('[data-open]').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.activeView = card.dataset.open;
+            render();
+          });
+        });
+        return;
+      }
 
-    async function boot() {
-      try {
-        const res = await fetch(`./datos.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Sin datos.json");
-        const data = await res.json();
-        if (Array.isArray(data.containers)) {
-          state = { activeView: "summary", containers: data.containers };
+      const s = getStats(current);
+      const chaptersHtml = current.chapters.map((ch, cIdx) => {
+        const chDone = ch.tasks.filter((t) => t.done).length;
+        const tasksHtml = ch.tasks.map((t) => `
+          <div class="task">
+            <span>${t.done ? '☑' : '☐'}</span>
+            <span class="${t.done ? 'done' : ''}">${t.title}</span>
+          </div>
+        `).join('');
+        return `
+          <section class="chapter">
+            <div class="chapter-head" data-toggle="${cIdx}">
+              <span>${ch.name}</span>
+              <span class="sub">${chDone} / ${ch.tasks.length}</span>
+            </div>
+            ${ch.open ? `<div class="tasks">${tasksHtml}</div>` : ''}
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('app').innerHTML = `
+        <section class="summary">
+          <div><strong>${current.name}</strong> · ${s.done} / ${s.total} subtareas (${s.pct}%)</div>
+          <div class="bar"><div style="width:${s.pct}%"></div></div>
+          ${current.notes ? `<div class="notes">${current.notes}</div>` : ''}
+        </section>
+        ${chaptersHtml}
+      `;
+
+      document.querySelectorAll('[data-toggle]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.dataset.toggle);
+          current.chapters[idx].open = !current.chapters[idx].open;
           render();
-          return;
-        }
-      } catch (_) {}
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && Array.isArray(saved.containers)) {
-          state = { activeView: "summary", containers: saved.containers };
-        }
-      } catch (_) {}
-      render();
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+        });
       });
     }
 
-    boot();
+    async function init() {
+      try {
+        const res = await fetch(`./datos.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.containers) && data.containers.length) {
+            state = { activeView: data.activeView || 'resumen', containers: data.containers };
+          }
+        }
+      } catch {
+        // Mantiene respaldo
+      }
+      render();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+
+    init();
   </script>
 </body>
 </html>
