@@ -273,7 +273,7 @@
         <img src="./logo.png" alt="Logo" />
         <div>
           <h1>Editor de Taller · Contenedores</h1>
-          <div class="sub">Totalmente editable · Exporta <strong>datos.json</strong> para actualizar la web pública</div>
+          <div class="sub">Totalmente editable · 11 capítulos / 76 subtareas · Exporta <strong>datos.json</strong></div>
         </div>
       </div>
       <div class="actions">
@@ -292,7 +292,7 @@
   <div id="toast" class="status-msg">Guardado</div>
 
   <script>
-    const STORAGE_KEY = 'dr_contenedores_editor_v2';
+    const STORAGE_KEY = 'dr_contenedores_editor_v3';
 
     const DEFAULT_CHAPTERS = [
       {
@@ -842,7 +842,7 @@
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      if (!confirm('¿Reiniciar todos los contenedores a la plantilla de 11 capítulos?')) return;
+      if (!confirm('¿Reiniciar todos los contenedores a la plantilla de 11 capítulos (76 subtareas)?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = createDefaultState();
       saveState('Plantilla reiniciada');
@@ -851,7 +851,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        navigator.serviceWorker.register('./service-worker.js?v=3').catch(() => {});
       });
     }
 
