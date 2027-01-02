@@ -1,14 +1,21 @@
-const CACHE_NAME = "contenedores-viewer-v2";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./logo.png"];
+const CACHE_NAME = 'contenedores-v2';
+const STATIC_ASSETS = [
+  './',
+  './index.html',
+  './editor.html',
+  './manifest.json',
+  './manifest-editor.json',
+  './logo.png'
+];
 
-self.addEventListener("install", (event) => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
   self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
@@ -17,13 +24,18 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  if (url.pathname.endsWith("/datos.json")) {
+  if (url.pathname.endsWith('/datos.json')) {
     event.respondWith(
-      fetch(event.request, { cache: "no-store" }).catch(() => caches.match(event.request))
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(event.request))
     );
     return;
   }
