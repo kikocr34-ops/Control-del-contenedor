@@ -18,6 +18,7 @@
       --accent: #f59e0b;
       --accent-2: #38bdf8;
       --ok: #22c55e;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -30,7 +31,7 @@
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 14px 60px;
+      padding: 18px 14px 70px;
     }
     header {
       display: flex;
@@ -44,11 +45,7 @@
       padding: 14px 16px;
       margin-bottom: 14px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand img {
       width: 48px;
       height: 48px;
@@ -59,11 +56,7 @@
     }
     h1 { margin: 0; font-size: 1.15rem; }
     .sub { color: var(--muted); font-size: 0.85rem; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, .file-label {
       appearance: none;
       border: 1px solid var(--border);
@@ -71,7 +64,7 @@
       color: var(--text);
       padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -85,13 +78,13 @@
       border-color: #7f1d1d;
       color: #fecaca;
     }
-    input[type="file"] { display: none; }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+    button.small {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
     }
+    input[type="file"] { display: none; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -113,6 +106,13 @@
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
+    }
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .bar {
       width: 100%;
@@ -150,24 +150,74 @@
     }
     .chapter-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 10px 14px;
       background: var(--panel-2);
-      cursor: pointer;
       font-weight: 700;
+    }
+    .chapter-title {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+    }
+    .chapter-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .tasks { padding: 10px 14px 14px; }
     .task {
       display: flex;
       align-items: flex-start;
+      justify-content: space-between;
       gap: 10px;
       padding: 7px 0;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .task:last-child { border-bottom: 0; }
-    .task input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--ok); }
+    .task-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+    .task input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
     .task label.done { text-decoration: line-through; color: var(--muted); }
+    .task-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .inline-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .inline-add input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      background: #090d1a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
     .notes {
       width: 100%;
       min-height: 76px;
@@ -178,6 +228,26 @@
       border-radius: 10px;
       padding: 10px;
       font-family: inherit;
+    }
+    .add-chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .add-chapter-bar input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      background: #090d1a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
     }
     .status-msg {
       position: fixed;
@@ -203,7 +273,7 @@
         <img src="./logo.png" alt="Logo" />
         <div>
           <h1>Editor de Taller · Contenedores</h1>
-          <div class="sub">Guardado local automático · Exporta y renombra a <strong>datos.json</strong></div>
+          <div class="sub">Totalmente editable · Exporta <strong>datos.json</strong> para actualizar la web pública</div>
         </div>
       </div>
       <div class="actions">
@@ -369,9 +439,21 @@
       }
     ];
 
+    function uid(prefix = 'id') {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function buildContainer(index) {
       return {
-        id: `contenedor-${index}`,
+        id: `contenedor-${index}-${Date.now().toString(36)}`,
         name: `Contenedor ${index}`,
         notes: '',
         chapters: DEFAULT_CHAPTERS.map((ch) => ({
@@ -448,8 +530,8 @@
       ];
 
       tabs.innerHTML = items.map((item) => `
-        <button type="button" class="tab ${state.activeView === item.id ? 'active' : ''}" data-view="${item.id}">
-          ${item.label}
+        <button type="button" class="tab ${state.activeView === item.id ? 'active' : ''}" data-view="${escapeHtml(item.id)}">
+          ${escapeHtml(item.label)}
         </button>
       `).join('');
 
@@ -470,8 +552,8 @@
         total += s.total;
         done += s.done;
         return `
-          <div class="card" data-open="${c.id}">
-            <strong>${c.name || `Contenedor ${idx + 1}`}</strong>
+          <div class="card" data-open="${escapeHtml(c.id)}">
+            <strong>${escapeHtml(c.name || `Contenedor ${idx + 1}`)}</strong>
             <div class="sub">${s.done} / ${s.total} subtareas · ${s.pct}%</div>
             <div class="bar"><div style="width:${s.pct}%"></div></div>
           </div>
@@ -499,34 +581,90 @@
 
     function renderContainer(container) {
       const s = getStats(container);
-      const chaptersHtml = container.chapters.map((ch, cIdx) => {
-        const chDone = ch.tasks.filter((t) => t.done).length;
-        const tasksHtml = ch.tasks.map((t, tIdx) => `
+      const chaptersHtml = (container.chapters || []).map((ch, cIdx) => {
+        const tasks = ch.tasks || [];
+        const chDone = tasks.filter((t) => t.done).length;
+        const tasksHtml = tasks.map((t, tIdx) => `
           <div class="task">
-            <input id="t-${cIdx}-${tIdx}" type="checkbox" ${t.done ? 'checked' : ''} data-c="${cIdx}" data-t="${tIdx}" />
-            <label for="t-${cIdx}-${tIdx}" class="${t.done ? 'done' : ''}">${t.title}</label>
+            <div class="task-main">
+              <input id="t-${cIdx}-${tIdx}" type="checkbox" ${t.done ? 'checked' : ''} data-c="${cIdx}" data-t="${tIdx}" />
+              <label for="t-${cIdx}-${tIdx}" class="${t.done ? 'done' : ''}">${escapeHtml(t.title)}</label>
+            </div>
+            <div class="task-actions">
+              <button type="button" class="small" title="Editar tarea" data-edit-task="${cIdx}:${tIdx}">Editar</button>
+              <button type="button" class="small danger" title="Borrar tarea" data-del-task="${cIdx}:${tIdx}">Borrar</button>
+            </div>
           </div>
         `).join('');
 
         return `
           <section class="chapter">
-            <div class="chapter-head" data-toggle="${cIdx}">
-              <span>${ch.name}</span>
-              <span class="sub">${chDone} / ${ch.tasks.length}</span>
+            <div class="chapter-head">
+              <div class="chapter-title" data-toggle="${cIdx}">
+                <span>${ch.open ? '▾' : '▸'}</span>
+                <span>${escapeHtml(ch.name)}</span>
+                <span class="sub">(${chDone}/${tasks.length})</span>
+              </div>
+              <div class="chapter-controls">
+                <button type="button" class="small" data-edit-ch="${cIdx}">Renombrar</button>
+                <button type="button" class="small danger" data-del-ch="${cIdx}">Borrar</button>
+              </div>
             </div>
-            ${ch.open ? `<div class="tasks">${tasksHtml}</div>` : ''}
+            ${ch.open ? `
+              <div class="tasks">
+                ${tasksHtml || '<div class="sub">Sin tareas todavía en este capítulo.</div>'}
+                <div class="inline-add">
+                  <input type="text" id="new-task-${cIdx}" placeholder="Añadir nueva tarea en este capítulo..." />
+                  <button type="button" class="small primary" data-add-task="${cIdx}">+ Tarea</button>
+                </div>
+              </div>
+            ` : ''}
           </section>
         `;
       }).join('');
 
       document.getElementById('app').innerHTML = `
         <section class="summary">
-          <div><strong>${container.name}</strong> · ${s.done} / ${s.total} subtareas (${s.pct}%)</div>
+          <div class="summary-top">
+            <div><strong>${escapeHtml(container.name)}</strong> · ${s.done} / ${s.total} subtareas (${s.pct}%)</div>
+            <div class="actions">
+              <button type="button" class="small" id="btnRenameContainer">Renombrar contenedor</button>
+              <button type="button" class="small danger" id="btnDeleteContainer">Borrar contenedor</button>
+            </div>
+          </div>
           <div class="bar"><div style="width:${s.pct}%"></div></div>
-          <textarea class="notes" id="notesBox" placeholder="Notas de taller para ${container.name}...">${container.notes || ''}</textarea>
+          <textarea class="notes" id="notesBox" placeholder="Notas de taller para ${escapeHtml(container.name)}...">${escapeHtml(container.notes || '')}</textarea>
         </section>
+
         ${chaptersHtml}
+
+        <div class="add-chapter-bar">
+          <input type="text" id="newChapterName" placeholder="Nombre del nuevo capítulo (ej. 12. Extras)" />
+          <button type="button" class="primary" id="btnAddChapter">+ Añadir capítulo</button>
+        </div>
       `;
+
+      document.getElementById('btnRenameContainer').addEventListener('click', () => {
+        const nextName = prompt('Nuevo nombre para el contenedor:', container.name);
+        if (nextName === null) return;
+        const clean = nextName.trim();
+        if (!clean) return;
+        container.name = clean;
+        saveState('Contenedor renombrado');
+        render();
+      });
+
+      document.getElementById('btnDeleteContainer').addEventListener('click', () => {
+        if (state.containers.length <= 1) {
+          alert('No puedes borrar el último contenedor.');
+          return;
+        }
+        if (!confirm(`¿Seguro que quieres borrar "${container.name}"?`)) return;
+        state.containers = state.containers.filter((c) => c.id !== container.id);
+        state.activeView = 'resumen';
+        saveState('Contenedor borrado');
+        render();
+      });
 
       document.querySelectorAll('[data-toggle]').forEach((el) => {
         el.addEventListener('click', () => {
@@ -534,6 +672,84 @@
           container.chapters[idx].open = !container.chapters[idx].open;
           saveState('Guardado');
           render();
+        });
+      });
+
+      document.querySelectorAll('[data-edit-ch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.editCh);
+          const ch = container.chapters[idx];
+          const next = prompt('Nuevo nombre del capítulo:', ch.name);
+          if (next === null) return;
+          const clean = next.trim();
+          if (!clean) return;
+          ch.name = clean;
+          saveState('Capítulo renombrado');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-del-ch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delCh);
+          const ch = container.chapters[idx];
+          if (!confirm(`¿Borrar el capítulo "${ch.name}" y todas sus tareas?`)) return;
+          container.chapters.splice(idx, 1);
+          saveState('Capítulo borrado');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-add-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cIdx = Number(btn.dataset.addTask);
+          const input = document.getElementById(`new-task-${cIdx}`);
+          const title = input.value.trim();
+          if (!title) return;
+          container.chapters[cIdx].tasks.push({ id: uid('task'), title, done: false });
+          saveState('Tarea añadida');
+          renderTabs();
+          renderContainer(container);
+        });
+      });
+
+      document.querySelectorAll('input[id^="new-task-"]').forEach((input) => {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const cIdx = Number(input.id.replace('new-task-', ''));
+            const title = input.value.trim();
+            if (!title) return;
+            container.chapters[cIdx].tasks.push({ id: uid('task'), title, done: false });
+            saveState('Tarea añadida');
+            renderTabs();
+            renderContainer(container);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-edit-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [cIdx, tIdx] = btn.dataset.editTask.split(':').map(Number);
+          const task = container.chapters[cIdx].tasks[tIdx];
+          const next = prompt('Editar tarea:', task.title);
+          if (next === null) return;
+          const clean = next.trim();
+          if (!clean) return;
+          task.title = clean;
+          saveState('Tarea actualizada');
+          renderContainer(container);
+        });
+      });
+
+      document.querySelectorAll('[data-del-task]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [cIdx, tIdx] = btn.dataset.delTask.split(':').map(Number);
+          const task = container.chapters[cIdx].tasks[tIdx];
+          if (!confirm(`¿Borrar la tarea "${task.title}"?`)) return;
+          container.chapters[cIdx].tasks.splice(tIdx, 1);
+          saveState('Tarea borrada');
+          renderTabs();
+          renderContainer(container);
         });
       });
 
@@ -546,6 +762,26 @@
           renderTabs();
           renderContainer(container);
         });
+      });
+
+      document.getElementById('btnAddChapter').addEventListener('click', () => {
+        const input = document.getElementById('newChapterName');
+        const name = input.value.trim();
+        if (!name) return;
+        container.chapters.push({
+          id: uid('cap'),
+          name,
+          open: true,
+          tasks: []
+        });
+        saveState('Capítulo añadido');
+        renderContainer(container);
+      });
+
+      document.getElementById('newChapterName').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('btnAddChapter').click();
+        }
       });
 
       const notesBox = document.getElementById('notesBox');
@@ -606,7 +842,7 @@
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      if (!confirm('¿Reiniciar todos los contenedores a la plantilla de 11 capítulos (67 subtareas)?')) return;
+      if (!confirm('¿Reiniciar todos los contenedores a la plantilla de 11 capítulos?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = createDefaultState();
       saveState('Plantilla reiniciada');
